@@ -12,8 +12,23 @@ const ViewProductDetailsHook = (id) => {
     const [price,setPrice]=useState('')
     const [colors,setColors]=useState([])
     const [categoryId,setCategoryId]=useState('')
+    const [loading,setLoading]=useState(true)
+    const [notFound,setNotFound]=useState(false)
     useEffect(()=>{
-        dispatch(getOneProduct(id))
+        let active=true
+        setLoading(true)
+        setNotFound(false)
+        setCategoryId('')
+        const getProduct=async()=>{
+            const res=await dispatch(getOneProduct(id))
+            if(!active) return
+            setLoading(false)
+            if(!res||!res.data){
+                setNotFound(true)
+            }
+        }
+        getProduct()
+        return ()=>{active=false}
     },[dispatch, id])
 
     const oneProduct=useSelector(state=>state.allproducts.oneProduct)
@@ -57,7 +72,7 @@ const ViewProductDetailsHook = (id) => {
     }
 
 
-    return[images,items,category,brand,colors,description,price,categoryId]
+    return[images,items,category,brand,colors,description,price,categoryId,loading,notFound]
 }
 
 export default ViewProductDetailsHook
