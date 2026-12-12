@@ -13,10 +13,15 @@ const DeleteRateHook = (review) => {
     const handleClose = () => setShowDelete(false);
     const handleShow = () => setShowDelete(true);
 
-    let user = JSON.parse(localStorage.getItem("user"))
+    let user = null
+    try {
+        user = JSON.parse(localStorage.getItem("user"))
+    } catch (e) {
+        user = null
+    }
 
     useEffect(() => {
-        if (review.user._id === user._id) {
+        if (user && review.user && review.user._id === user._id) {
             setIsUser(true);
         }
     }, [])
