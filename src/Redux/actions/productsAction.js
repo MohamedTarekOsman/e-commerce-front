@@ -103,11 +103,13 @@ export const getOneProduct=(id)=>async (dispatch)=>{
             payload:response,
             loading:true
         })
+        return response
     }catch(e){
         dispatch({
             type:GET_ERROR,
             payload: "Error " + e,
         })
+        return e.response
     }
 }
 
