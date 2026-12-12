@@ -11,7 +11,7 @@ import ViewProductDetailsHook from '../../Hook/products/view-product-details-hoo
 export default function ProductDetailsPage() {
   const {id}=useParams()
   // eslint-disable-next-line no-unused-vars
-  const [images,items,category,brand,colors,description,price,categoryId,loading,notFound]=ViewProductDetailsHook(id);
+  const [images,items,category,brand,colors,description,price,categoryId,loading,notFound,loadError]=ViewProductDetailsHook(id);
   const [productsLike]=ViewProductLikeHook(categoryId)
   if(items){
     var rateAvg=items.ratingsAverage
@@ -24,11 +24,12 @@ export default function ProductDetailsPage() {
           {
             loading ? (<div className="text-center my-5 font">جاري تحميل المنتج...</div>) :
             notFound ? (<div className="text-center my-5 font">هذا المنتج غير موجود</div>) :
-            (<>
+            loadError ? (<div className="text-center my-5 font">تعذر تحميل المنتج. حاول مرة أخرى.</div>) :
+            (<React.Fragment key={id}>
               <ProductDetails />
               <RateContainer rateAvg={rateAvg} rateQty={rateQty}/>
               <CardProductContainer productsLike={productsLike.data} title="منتجات قد تعجبك" btntitle=""/>
-            </>)
+            </React.Fragment>)
           }
         </Container>
     </div>
