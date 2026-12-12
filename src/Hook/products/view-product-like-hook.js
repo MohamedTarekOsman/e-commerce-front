@@ -8,7 +8,7 @@ const ViewProductLikeHook = (id) => {
     const [productsLike,setProductsLike]=useState([]);
     const dispatch=useDispatch()
     useEffect(()=>{
-        dispatch(getProductLike(id))
+        if(id) dispatch(getProductLike(id))
     },[dispatch, id])
 
     const productLike=useSelector(state => state.allproducts.productLike)
