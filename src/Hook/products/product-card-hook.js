@@ -67,7 +67,7 @@ const ProductCardHook = (item, favProd) => {
         if (loadingAdd === false) {
             if (resAdd && resAdd.statuse === "success") {
                 notify("تمت اضافة المنتج للمفضلة بنجاح", "success")
-            } else if (resAdd && resAdd.status === 500) {
+            } else if (resAdd && (resAdd.status === 500 || resAdd.status === 401)) {
                 notify("انت غير مسجل", "error")
             }else{
                 notify("لا يمكن للأدمن التقييم", "error")
@@ -79,7 +79,7 @@ const ProductCardHook = (item, favProd) => {
         if (loadingRemove === false) {
             if (resRemove && resRemove.statuse === "success") {
                 notify("تمت حذف المنتج من المفضلة بنجاح", "warn")
-            } else if (resRemove && resRemove.status === 500 ) {
+            } else if (resRemove && (resRemove.status === 500 || resRemove.status === 401) ) {
                 notify("انت غير مسجل", "error")
             }else{
                 notify("لا يمكن للأدمن التقييم", "error")
