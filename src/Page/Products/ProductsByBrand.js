@@ -1,5 +1,6 @@
 import React from 'react'
 import { Container, Col, Row } from 'react-bootstrap';
+import { Link } from 'react-router-dom';
 import Pagination from '../../Components/Utility/Pagination';
 import CardProductContainer from './../../Components/Products/CardProductContainer';
 import { useParams } from 'react-router-dom';
@@ -23,6 +24,12 @@ const ProductsByBrand = () => {
 
                     <Col sm="12" >
                         <CardProductContainer products={items} title="" btntitle="" />
+                        {items.length === 0 ? (
+                            <div className="text-center my-5">
+                                <p>لا توجد منتجات لهذه الماركة حالياً.</p>
+                                <Link to="/products">تصفح كل المنتجات</Link>
+                            </div>
+                        ) : null}
                     </Col>
                 </Row>
 
