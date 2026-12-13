@@ -26,9 +26,11 @@ const brandReducer=(state=inial,action)=>{
                 loading:false
             }
         case GET_ERROR:
+            // Keep the brands already in the store so a failed request does not
+            // empty the brand filter.
             return{
-                brand:action.payload,
-                loading:true
+                ...state,
+                error:action.payload
             }
         default:
             return state;
