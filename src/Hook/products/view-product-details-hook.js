@@ -40,8 +40,12 @@ const ViewProductDetailsHook = (id) => {
 
     //view image gallary
     let images=[]
-    if(items.images){
+    if(items.images && items.images.length>0){
         images=items.images.map((img)=>{return{original:img}})
+    }else if(items.imageCover){
+        // A product with no gallery images still has a cover: show it instead
+        // of an empty gallery.
+        images=[{original:items.imageCover}]
     }else{
         images=[{original:avatar}]
     }
