@@ -26,9 +26,11 @@ const categoryReducer=(state=inial,action)=>{
                 loading:false
             }
         case GET_ERROR:
+            // Keep the categories already in the store so a failed request does
+            // not empty the sidebar filter or the category header.
             return{
-                category:action.payload,
-                loading:true
+                ...state,
+                error:action.payload
             }
         default:
             return state;
