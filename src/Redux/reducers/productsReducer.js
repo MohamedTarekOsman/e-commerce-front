@@ -50,9 +50,12 @@ const productsReducer=(state=inial,action)=>{
                 loading:false
             }
         case GET_ERROR:
+            // Keep whatever catalogue data is already in the store. A failed
+            // request (a visitor's cart or wishlist call, a cold API) must not
+            // wipe the products a visitor is browsing.
             return{
-                products:action.payload,
-                loading:true
+                ...state,
+                error:action.payload
             }
         case GET_ALL_PRODUCTS_CATEGORY:
             return {
