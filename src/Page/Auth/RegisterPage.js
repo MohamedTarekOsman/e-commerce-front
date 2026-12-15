@@ -5,7 +5,7 @@ import RegisterHook from '../../Hook/auth/register-hook'
 import { ToastContainer } from 'react-toastify'
 export default function RegisterPage() {
 
-  const [name ,email ,phone,password ,confirmPassword,loading,onChangeName,onChangeEmail,onChangePhone,onChangePassword,onChangeConfirmPasword,onSubmit]=RegisterHook()
+  const [name ,email ,phone,password ,confirmPassword,loading,,onChangeName,onChangeEmail,onChangePhone,onChangePassword,onChangeConfirmPasword,onSubmit]=RegisterHook()
 
   return (
     <Container style={{ minHeight: "680px" }}>
@@ -23,7 +23,7 @@ export default function RegisterPage() {
               value={email}
               onChange={onChangeEmail}
               placeholder="الايميل..."
-              type="enail"
+              type="email"
               className="user-input mt-3 text-center mx-auto"
             />
             <input
@@ -48,7 +48,9 @@ export default function RegisterPage() {
               type="password"
               className="user-input mt-3 text-center mx-auto"
             />
-            <button className="btn-login mx-auto mt-4" onClick={onSubmit}>تسجيل الحساب</button>
+            <button className="btn-login mx-auto mt-4" onClick={onSubmit} disabled={loading}>
+              {loading?<Spinner animation='border' size='sm'/>:'تسجيل الحساب'}
+            </button>
             <label className="mx-auto my-4">
               لديك حساب بالفعل؟{" "}
               <Link to="/login" style={{ textDecoration: "none" }}>
@@ -58,7 +60,6 @@ export default function RegisterPage() {
               </Link>
             </label>
           </Col>
-          {loading?(loading===true?(<Spinner animation='border' variant='primary' className='m-auto'/>):null):null}
         </Row>
         <ToastContainer/>
       </Container>
