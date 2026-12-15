@@ -4,12 +4,13 @@ import { useDispatch, useSelector } from 'react-redux';
 import notify from '../useNotifaction';
 import { verifyPassword } from '../../Redux/actions/authAction';
 import { useNavigate } from 'react-router-dom';
+import { codeError } from './authError';
 
 const VerifyPasswordHook = () => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const [code, setCode] = useState('')
-    const [loading, setLoading] = useState(true)
+    const [loading, setLoading] = useState(false)
 
 
     const OnChangeCode = (e) => {
@@ -17,13 +18,14 @@ const VerifyPasswordHook = () => {
     }
 
     const onSubmit = async () => {
-        if (code === "") {
+        if (loading) return
+        if (code.trim() === "") {
             notify("من فضلك ادخل الكود", "warning")
             return
         }
         setLoading(true)
         await dispatch(verifyPassword({
-            resetCode: code
+            resetCode: code.trim()
         }))
         setLoading(false)
     }
@@ -31,21 +33,18 @@ const VerifyPasswordHook = () => {
     const res = useSelector(state => state.authReducer.verifyPassword)
 
     useEffect(() => {
-        if (loading === false) {
-            if (res) {
-                if (res.status === "success") {
-                    notify("كود التفعيل صحيح", "success")
-                    setTimeout(() => {
-                        navigate("/user/reset-password")
-                    }, 1500);
-                }else{
-                    notify("الكود خاطئ او انتهت صلاحيته", "error")
-                }
-            }
+        if (loading || !res || Array.isArray(res)) return
+        if (res.status === "success") {
+            notify("كود التفعيل صحيح", "success")
+            setTimeout(() => {
+                navigate("/user/reset-password")
+            }, 1500);
+        } else {
+            notify(codeError(res), "error")
         }
     }, [loading])
 
-    return [code, OnChangeCode, onSubmit]
+    return [code, OnChangeCode, loading, onSubmit]
 }
 
 export default VerifyPasswordHook
