@@ -4,35 +4,34 @@ import facebook from "../../images/facebook.png";
 import instagram from "../../images/instagram.png";
 import twitter from "../../images/twitter.png";
 import phone from "../../images/phone.png";
+
 export default function Footer() {
   return (
-    <div className="footer-background footer mt-3 pt-2" style={{ maxHeight: "50px" }}>
-            <Container className="">
-                <Row className="d-flex justify-content-between align-items-center">
-                    <Col sm="6" className="d-flex align-items-center ">
-                        <div className="footer-shroot ">الشروط والاحكام</div>
-                        <div className="footer-shroot mx-2">سيايه الخصوصيه</div>
-                        <div className="footer-shroot mx-2">اتصل بنا</div>
-                    </Col>
-                    <Col
-                        sm="6"
-                        className="d-flex justify-content-end align-items-center ">
-                        <div className="d-flex pt-3 mx-2">
-                            <img width="20px" height="20px" src={phone} alt="" />
-                            <p className="footer-phone">201148988342+</p>
-                        </div>
-                        <div style={{ cursor: "pointer" }}>
-                            <img width="20px" height="20px" src={facebook} alt="" />
-                        </div>
-                        <div style={{ cursor: "pointer" }} className="">
-                            <img width="20px" height="20px" src={instagram} alt="" />
-                        </div>
-                        <div style={{ cursor: "pointer" }} className="">
-                            <img width="20px" height="20px" src={twitter} alt="" />
-                        </div>
-                    </Col>
-                </Row>
-            </Container>
-        </div>
+    <footer className="app-footer">
+      <Container>
+        <Row className="app-footer-row">
+          <Col xs="12" md="5" className="app-footer-brand">
+            <div className="app-footer-title" data-no-translate>E-Commerce</div>
+            <p className="app-footer-text">متجرك للالكترونيات والاكسسوارات</p>
+          </Col>
+          <Col xs="6" md="4" className="app-footer-links">
+            <div className="footer-shroot">الشروط والاحكام</div>
+            <div className="footer-shroot">سيايه الخصوصيه</div>
+            <div className="footer-shroot">اتصل بنا</div>
+          </Col>
+          <Col xs="6" md="3" className="app-footer-contact">
+            <div className="d-flex align-items-center app-footer-phone">
+              <img width="16px" height="16px" src={phone} alt="" />
+              <span className="footer-phone" dir="ltr">+201148988342</span>
+            </div>
+            <div className="d-flex align-items-center app-footer-social">
+              <img width="18px" height="18px" src={facebook} alt="facebook" />
+              <img width="18px" height="18px" src={instagram} alt="instagram" />
+              <img width="18px" height="18px" src={twitter} alt="twitter" />
+            </div>
+          </Col>
+        </Row>
+      </Container>
+    </footer>
   )
 }
