@@ -1,8 +1,8 @@
 /* eslint-disable no-unused-vars */
 import React from 'react'
 import HomePage from './Page/Home/HomePage'
-import { BrowserRouter,Route,Routes } from 'react-router-dom'
-import { ToastContainer } from 'react-toastify'
+import { BrowserRouter,Route,Routes,useLocation } from 'react-router-dom'
+import { Slide, ToastContainer } from 'react-toastify'
 import NavBarLogin from './Components/Utility/NavBarLogin'
 import Footer from './Components/Utility/Footer'
 import LoginPage from './Page/Auth/LoginPage'
@@ -36,8 +36,16 @@ import ProtectedRouteHook from './Hook/auth/protected-route-hook'
 import ProtectedRoute from './Components/Utility/ProtectedRoute'
 import ProductsByCategory from './Page/Products/ProductsByCategory'
 import ProductsByBrand from './Page/Products/ProductsByBrand'
+import useScrollReveal from './theme/motion'
 import { useTheme } from './theme/ThemeProvider'
 import { useI18n } from './i18n/I18nProvider'
+
+// Each route fades in, and the pages underneath it get their entrance motion.
+function RouteContent({ children }) {
+  const { pathname } = useLocation()
+  useScrollReveal(pathname)
+  return <div className="route-fade" key={pathname}>{children}</div>
+}
 
 export default function App() {
   const [isUser, isAdmin, userData] = ProtectedRouteHook()
@@ -47,6 +55,7 @@ export default function App() {
     <>
       <BrowserRouter>
         <NavBarLogin/>
+        <RouteContent>
           <Routes>
               <Route index element={<HomePage/>}/>
               <Route path='/login' element={<LoginPage/>}/>
@@ -86,6 +95,7 @@ export default function App() {
           </Route>
 
           </Routes>
+        </RouteContent>
           <Footer/>
           {/* The only toast container in the app: one place, one look, no repeats. */}
           <ToastContainer
@@ -93,6 +103,7 @@ export default function App() {
               autoClose={3000}
               limit={3}
               newestOnTop
+              transition={Slide}
               closeOnClick
               pauseOnHover
               draggable
@@ -103,4 +114,4 @@ export default function App() {
       </BrowserRouter>
     </>
   )
-}
+                }

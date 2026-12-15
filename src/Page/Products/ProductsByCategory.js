@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Container, Col, Row, Spinner } from 'react-bootstrap';
+import { Container, Col, Row } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
 import Pagination from '../../Components/Utility/Pagination';
 import CardProductContainer from './../../Components/Products/CardProductContainer';
@@ -41,9 +41,13 @@ const ProductsByCategory = () => {
 
                     <Col sm="12" >
                         {loading ? (
-                            <div className="d-flex justify-content-center my-5">
-                                <Spinner animation='border' variant='primary' />
-                            </div>
+                            <Row className="my-2">
+                                {[0, 1, 2, 3].map((index) => (
+                                    <div key={index} className="col-6 col-md-4 col-lg-3 d-flex my-2">
+                                        <div className="skeleton skeleton-card" />
+                                    </div>
+                                ))}
+                            </Row>
                         ) : (
                             <>
                                 <CardProductContainer products={items} title="" btntitle="" />

@@ -1317,6 +1317,150 @@ html[data-theme='dark'] [style*='979797'] {
   color: var(--text-muted) !important;
 }
 
+/* ============================================================
+   Motion: one system, 150-300ms, opacity and transform only.
+   The reveal classes are added by src/theme/motion.js and taken
+   off again once an element has arrived.
+   ============================================================ */
+
+@keyframes route-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.route-fade {
+  animation: route-in 200ms ease-out both;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition: opacity 240ms ease-out, transform 240ms ease-out;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@keyframes badge-pop {
+  0% {
+    transform: scale(0.6);
+  }
+  60% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.nav-cart-badge {
+  animation: badge-pop 240ms ease-out both;
+}
+
+/* press feedback: a small, quick give on anything you can click */
+.card:active {
+  transform: translateY(-1px) scale(0.997);
+}
+
+.chip:active:not(:disabled),
+.shopping-now:active,
+.nav-action:active,
+.nav-icon-btn:active,
+.product-cart-add:active,
+.btn-login:active:not(:disabled),
+.btn-save:active,
+.btn-add-address:active,
+.copon-btn:active,
+.page-link:active {
+  transform: scale(0.97);
+}
+
+.chip,
+.shopping-now,
+.nav-action,
+.nav-icon-btn,
+.product-cart-add,
+.btn-login,
+.btn-save,
+.btn-add-address,
+.copon-btn,
+.page-link,
+.form-control,
+.user-input,
+.input-form,
+.input-form-area,
+.select {
+  transition: transform 150ms ease, background-color 180ms ease, border-color 180ms ease,
+    color 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+/* the hero eases instead of jumping between slides */
+.carousel-item {
+  transition: transform 320ms ease-out;
+}
+
+/* toasts slide in, quickly */
+.Toastify__slide-enter--top-center {
+  animation-duration: 220ms;
+}
+
+.Toastify__slide-exit--top-center {
+  animation-duration: 180ms;
+}
+
+/* ---------------- skeletons ---------------- */
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  animation: skeleton-sweep 1.3s ease-in-out infinite;
+}
+
+html[data-theme='dark'] .skeleton::after {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.07), transparent);
+}
+
+@keyframes skeleton-sweep {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton-circle {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+}
+
+.skeleton-rect {
+  width: 100%;
+  height: 151px;
+}
+
+.skeleton-card {
+  width: 100%;
+  height: 320px;
+}
+
 /* ---------------- responsive ---------------- */
 
 @media (max-width: 991.98px) {
@@ -1404,5 +1548,27 @@ html[data-theme='dark'] [style*='979797'] {
 
   .app-footer-contact {
     align-items: center;
+  }
+}
+
+/* ---------------- reduced motion ----------------
+   If the visitor asked for less motion, nothing moves: entrances are already
+   skipped in JS, and this removes the rest. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal,
+  .reveal.is-visible,
+  .route-fade {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
   }
 }
