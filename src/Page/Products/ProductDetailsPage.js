@@ -13,7 +13,7 @@ export default function ProductDetailsPage() {
   const {id}=useParams()
   // eslint-disable-next-line no-unused-vars
   const [images,items,category,brand,colors,description,price,categoryId,loading,notFound,loadError]=ViewProductDetailsHook(id);
-  const [productsLike]=ViewProductLikeHook(categoryId)
+  const [productsLike, likeLoading]=ViewProductLikeHook(categoryId)
   if(items){
     var rateAvg=items.ratingsAverage
     var rateQty=items.ratingsQuantity
@@ -29,7 +29,7 @@ export default function ProductDetailsPage() {
             (<React.Fragment key={id}>
               <ProductDetails />
               <RateContainer rateAvg={rateAvg} rateQty={rateQty}/>
-              <CardProductContainer productsLike={productsLike.data} title="منتجات قد تعجبك" btntitle=""/>
+              <CardProductContainer productsLike={productsLike.data} loading={likeLoading} title="منتجات قد تعجبك" btntitle=""/>
             </React.Fragment>)
           }
         </Container>
