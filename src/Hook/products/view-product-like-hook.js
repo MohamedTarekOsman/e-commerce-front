@@ -6,9 +6,14 @@ import { getProductLike } from '../../Redux/actions/productsAction'
 const ViewProductLikeHook = (id) => {
     
     const [productsLike,setProductsLike]=useState([]);
+    const [loading,setLoading]=useState(true);
     const dispatch=useDispatch()
     useEffect(()=>{
-        if(id) dispatch(getProductLike(id))
+        const get=async()=>{
+            if(id) await dispatch(getProductLike(id))
+            setLoading(false)
+        }
+        get()
     },[dispatch, id])
 
     const productLike=useSelector(state => state.allproducts.productLike)
@@ -17,7 +22,7 @@ const ViewProductLikeHook = (id) => {
             setProductsLike(productLike)
         }
 },[productLike])
-    return [productsLike]
+    return [productsLike, loading]
 }
 
 export default ViewProductLikeHook
