@@ -2,7 +2,6 @@ import React from 'react'
 import { Col, Container, Row, Spinner } from 'react-bootstrap'
 import {Link} from "react-router-dom"
 import RegisterHook from '../../Hook/auth/register-hook'
-import { ToastContainer } from 'react-toastify'
 export default function RegisterPage() {
 
   const [name ,email ,phone,password ,confirmPassword,loading,,onChangeName,onChangeEmail,onChangePhone,onChangePassword,onChangeConfirmPasword,onSubmit]=RegisterHook()
@@ -61,7 +60,6 @@ export default function RegisterPage() {
             </label>
           </Col>
         </Row>
-        <ToastContainer/>
       </Container>
   )
 }
