@@ -1,6 +1,5 @@
 import React, { useRef } from 'react'
 import { Row, Col} from 'react-bootstrap'
-import { ToastContainer } from 'react-toastify';
 import AddCouponHook from '../../Hook/coupon/add-coupon-hook';
 import AdminCoupnCard from './AdminCoupnCard';
 
@@ -56,7 +55,6 @@ const AdminAddCoupon = () => {
                 </Col>
             </Row>
 
-            <ToastContainer />
         </div>
     )
 }
