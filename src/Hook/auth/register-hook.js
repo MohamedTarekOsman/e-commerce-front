@@ -1,10 +1,9 @@
 import { useDispatch,useSelector } from "react-redux"
 import notify from "../useNotifaction"
 import { createNewUser } from "../../Redux/actions/authAction"
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom"
-
-const { useState } = require("react")
+import { registerError } from "./authError"
 
 const RegisterHook=()=>{
     const dispatch=useDispatch()
@@ -15,6 +14,7 @@ const RegisterHook=()=>{
     const [password,setPassword]=useState('')
     const [confirmPassword,setConfirmPassword]=useState('')
     const [loading,setLoading]=useState(false)
+    const [isPress,setIsPress]=useState(false)
 
 
     const onChangeName=(e)=>{
@@ -37,57 +37,64 @@ const RegisterHook=()=>{
         setConfirmPassword(e.target.value)
     }
 
+    // returns the first problem, or '' when the form is ready to send
     const validationValues=()=>{
-        if(name===""||phone===""||email===""||password===""||confirmPassword===""){
-            return notify("من فضلك ادخل كل القيم","error")
+        if(name.trim()===""||phone.trim()===""||email.trim()===""||password===""||confirmPassword===""){
+            return "من فضلك ادخل كل القيم"
+        }
+        if(name.trim().length<3){
+            return "الاسم لازم يكون 3 حروف على الأقل"
+        }
+        if(phone.trim().length<11){
+            return "رقم الهاتف لازم يكون 11 رقم"
+        }
+        if(password.length<8){
+            return "كلمة السر لازم تكون 8 حروف على الأقل"
         }
         if(confirmPassword!==password){
-            return notify("تأكد من تأكيد كلمة السر بشكل صحيح","error")
+            return "تأكد من تأكيد كلمة السر بشكل صحيح"
         }
+        return ''
     }
 
     const res =useSelector(state=>state.authReducer.createUser)
 
     const onSubmit =async () => {
-        validationValues();
-        setLoading(true);
+        if(loading) return
+        const problem=validationValues()
+        if(problem){
+            notify(problem,"warning")
+            return
+        }
+        setIsPress(true)
+        setLoading(true)
         await dispatch(createNewUser({
-            name,
-            email,
-            password, 
+            name:name.trim(),
+            email:email.trim(),
+            password,
             passwordConfirm: confirmPassword,
-            phone 
+            phone:phone.trim()
         }))
-        setLoading(false);
+        setLoading(false)
     }
 
     useEffect(() => {
-        if(loading===false){
-            if(res){
-                if(res.token){
-                    localStorage.setItem("token", res.token);
-                    notify("تم تسجيل الحساب بنجاح","success")
-                    setTimeout(()=>{
-                        navigate('/login')
-                    },1000)
-                }
-                if(res.status ===400){
-                    if(res.data[0].message==='phone  must be at least 11 number long.'){
-                        notify("رقم الهاتف يجب ان يكون مصري مكون من 11 رقم","error")
-                    }
-                    if(res.data[0].message==='password  must be at least 8 characters long.'){
-                        notify("يجب ان لا تقل كلمة السر عن 8 حروف و ارقام","error")
-                    }
-                }
-                if(res.status ===500){
-                    notify("هذا الايميل مستخدم بالفعل","error")
-                }
-                
-            }
+        // wait for a real answer to the request that was just sent
+        if(!isPress||loading||!res||Array.isArray(res)) return
+        if(res.token){
+            localStorage.setItem("token", res.token)
+            localStorage.setItem("user", JSON.stringify(res.data))
+            notify("تم تسجيل الحساب بنجاح","success")
+            setTimeout(()=>{
+                navigate('/')
+            },1000)
+        }else{
+            notify(registerError(res),"error")
         }
-    },[loading, navigate, res]);
+        setIsPress(false)
+    },[loading, isPress, res, navigate]);
 
-    return [name ,email ,phone,password ,confirmPassword,loading,onChangeName,onChangeEmail,onChangePhone,onChangePassword,onChangeConfirmPasword,onSubmit]
+    return [name ,email ,phone,password ,confirmPassword,loading,isPress,onChangeName,onChangeEmail,onChangePhone,onChangePassword,onChangeConfirmPasword,onSubmit]
 }
 
 export default RegisterHook
