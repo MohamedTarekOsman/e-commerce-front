@@ -1,10 +1,10 @@
 import React from 'react'
-import { Container, Row, Col } from 'react-bootstrap'
+import { Container, Row, Col, Spinner } from 'react-bootstrap'
 import { ToastContainer } from 'react-toastify'
 import VerifyPasswordHook from '../../Hook/auth/verify-password-hook'
 
 const VerifyPasswordPage = () => {
-    const  [code, OnChangeCode, onSubmit] = VerifyPasswordHook()
+    const  [code, OnChangeCode, loading, onSubmit] = VerifyPasswordHook()
   return (
     <Container style={{ minHeight: "690px" }}>
     <Row className="py-5 d-flex justify-content-center ">
@@ -14,11 +14,13 @@ const VerifyPasswordPage = () => {
                 value={code}
                 onChange={OnChangeCode}
                 placeholder="ادخل الكود..."
-                type="email"
+                type="text"
                 className="user-input my-3 text-center mx-auto"
             />
 
-            <button onClick={onSubmit} className="btn-login mx-auto mt-2">تاكيد</button>
+            <button onClick={onSubmit} className="btn-login mx-auto mt-2" disabled={loading}>
+                {loading?<Spinner animation='border' size='sm'/>:'تاكيد'}
+            </button>
 
         </Col>
 
