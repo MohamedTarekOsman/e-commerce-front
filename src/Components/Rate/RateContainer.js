@@ -5,11 +5,12 @@ import RateItem from './RateItem'
 import RatePost from './RatePost'
 import Pagination from "../Utility/Pagination"
 import ViewAllReviewHook from '../../Hook/review/view-all-review-hook'
+import { RowsSkeleton } from '../Utility/Skeleton'
 import { useParams } from 'react-router-dom'
 export default function RateContainer({rateQty,rateAvg}) {
 
   const { id } = useParams()
-  const [allReview, onPress] = ViewAllReviewHook(id)
+  const [allReview, onPress, loading] = ViewAllReviewHook(id)
   return (
     <Container className='rate-container'>
       <Row>
@@ -21,7 +22,8 @@ export default function RateContainer({rateQty,rateAvg}) {
         </Col>
       </Row>
       <RatePost/>
-      {allReview.data ? (allReview.data.map((review, index) => {
+      {loading ? (<RowsSkeleton rows={2} height={80} />) :
+       allReview.data && allReview.data.length >= 1 ? (allReview.data.map((review, index) => {
                 return (<RateItem key={index} review={review} />)
             })) : <h6>لا يوجد تقيمات الان</h6>}
             {

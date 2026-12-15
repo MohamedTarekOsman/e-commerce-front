@@ -9,7 +9,7 @@ import GetAllUserCartHook from '../../Hook/cart/get-all-user-cart-hook';
 
 const ChoosePayMethoud = () => {
 
-    const [res] = ViewAddressesHook()
+    const [res, addressesLoading] = ViewAddressesHook()
     const [handelChooseAddress, addressDetalis, handelCreateOrderCash] = OrderPayCashHook()
     const [handelCreateOrderCARD, cardState, paymentUrl] = OrderPayCardHook(addressDetalis)
     const [, , totalCartPrice, , totalCartPriceAfterDiscount,] = GetAllUserCartHook()
@@ -70,7 +70,7 @@ const ChoosePayMethoud = () => {
             <Row className="mt-2">
                 <Col xs="4" className="d-flex">
                     <select name="address" id="address" className="select mt-1 px-2 " onChange={handelChooseAddress} >
-                        <option value="0">اختر عنوان للشحن</option>
+                        <option value="0">{addressesLoading ? 'جارى تحميل العنوانين...' : 'اختر عنوان للشحن'}</option>
                         {
                             res.data ? (res.data.map((item, index) => {
                                 return <option key={item._id} value={item._id}>{item.alies}</option>

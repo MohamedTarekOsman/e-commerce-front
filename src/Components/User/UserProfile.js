@@ -2,8 +2,11 @@ import React from 'react'
 import { Row, Col, Button, Modal } from 'react-bootstrap'
 import deleteicon from '../../images/edit.png'
 import ProfileHook from '../../Hook/user/profile-hook'
+import { BusyLabel } from '../Utility/Skeleton'
+import useBusy from '../../Hook/utility/use-busy'
 export default function UserProfile() {
     const [user, show, handleClose, handleShow, handelSubmit, name, email, phone, onChangeName, onChangeEmail, onChangePhone, changePassword, oldPassword, newPassword, confirmNewPassword, onChangeOldPass, onChangeNewPass, onChangeConfirmPass] = ProfileHook()
+    const [submitPassword, busyPassword] = useBusy(changePassword)
 
 
     return (
@@ -108,7 +111,7 @@ export default function UserProfile() {
 
                 <Row>
                     <Col xs="10" sm="8" md="6" className="d-flex justify-content-end ">
-                        <button onClick={changePassword} className="btn-save d-inline mt-2 ">حفظ كلمة السر</button>
+                        <button onClick={submitPassword} className="btn-save d-inline mt-2" disabled={busyPassword}>{busyPassword ? <BusyLabel label="جارى الحفظ..." /> : 'حفظ كلمة السر'}</button>
                     </Col>
                 </Row>
             </div>

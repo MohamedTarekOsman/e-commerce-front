@@ -6,6 +6,8 @@ import notify from '../useNotifaction';
 
 const ChangeOrderStatusHook = (id) => {
     const [loading, setLoading] = useState(true);
+    const [savingPay, setSavingPay] = useState(false);
+    const [savingDeliver, setSavingDeliver] = useState(false);
     const [loadingDeliver, setLoadingDeliver] = useState(true);
     const [pay, setPay] = useState(0);
     const [deliver, setDeliver] = useState(0);
@@ -13,10 +15,13 @@ const ChangeOrderStatusHook = (id) => {
 
 
     const changePayOrder = async () => {
+        if (savingPay) return
         if (pay === 'true') {
+            setSavingPay(true)
             setLoading(true)
             await dispatch(changeOrderPay(id))
             setLoading(false)
+            setSavingPay(false)
         } else if (pay === '0') {
             notify('من فضلك اختر قيمة')
         }
@@ -26,10 +31,13 @@ const ChangeOrderStatusHook = (id) => {
 
 
     const changeDeliverOrder = async () => {
+        if (savingDeliver) return
         if (deliver === 'true') {
+            setSavingDeliver(true)
             setLoadingDeliver(true)
             await dispatch(changeOrderDeliver(id))
             setLoadingDeliver(false)
+            setSavingDeliver(false)
         } else if (deliver === '0') {
             notify('من فضلك اختر قيمة',"warning")
         }
@@ -84,7 +92,7 @@ const ChangeOrderStatusHook = (id) => {
     }
 
 
-    return [formatDate, onChangePaid, changePayOrder, onChangeDeliver, changeDeliverOrder]
+    return [formatDate, onChangePaid, changePayOrder, onChangeDeliver, changeDeliverOrder, savingPay, savingDeliver]
 }
 
 export default ChangeOrderStatusHook

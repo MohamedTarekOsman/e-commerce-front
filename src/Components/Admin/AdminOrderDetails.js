@@ -6,12 +6,13 @@ import { useParams } from 'react-router-dom'
 import UserAllOrderItem from '../User/UserAllOrderItem'
 import GetOrderDetalisHook from '../../Hook/admin/get-order-detalis-hook'
 import ChangeOrderStatusHook from '../../Hook/admin/change-order-status-hook'
+import { BusyLabel } from '../Utility/Skeleton'
 
 export default function AdminOrderDetails() {
     const { id } = useParams()
     const [orderData, cartItems] = GetOrderDetalisHook(id)
 
-    const [formatDate, onChangePaid, changePayOrder, onChangeDeliver, changeDeliverOrder] = ChangeOrderStatusHook(id)
+    const [formatDate, onChangePaid, changePayOrder, onChangeDeliver, changeDeliverOrder, savingPay, savingDeliver] = ChangeOrderStatusHook(id)
 
     return (
         <div>
@@ -114,7 +115,7 @@ export default function AdminOrderDetails() {
                             <option value="true">تم</option>
                             <option value="false">لم يتم</option>
                         </select>
-                        <button onClick={changePayOrder} className="btn-a px-2 d-inline mx-1 ">حفظ </button>
+                        <button onClick={changePayOrder} className="btn-a px-2 d-inline mx-1" disabled={savingPay}>{savingPay ? <BusyLabel label="جارى الحفظ..." /> : 'حفظ '}</button>
                     </div>
                     <div>
                         <select
@@ -126,7 +127,7 @@ export default function AdminOrderDetails() {
                             <option value="true">تم</option>
                             <option value="false">لم يتم</option>
                         </select>
-                        <button onClick={changeDeliverOrder} className="btn-a px-2 d-inline mx-1 ">حفظ </button>
+                        <button onClick={changeDeliverOrder} className="btn-a px-2 d-inline mx-1" disabled={savingDeliver}>{savingDeliver ? <BusyLabel label="جارى الحفظ..." /> : 'حفظ '}</button>
                     </div>
                 </div>
             </Row>

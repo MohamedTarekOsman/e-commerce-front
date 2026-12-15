@@ -2,11 +2,14 @@
 import React from 'react'
 import { Col, Row } from 'react-bootstrap'
 import addSubCategoryhook from '../../Hook/subcategory/add-subcategory-hook'
+import { BusyLabel } from '../Utility/Skeleton'
+import useBusy from '../../Hook/utility/use-busy'
 
 
 
 export default function AdminAddSubCategory() {
     const [id,name,loading,category,subcategory,handelChange,handelSubmit,onChangeName] = addSubCategoryhook()
+    const [submit, busy] = useBusy(handelSubmit)
   return (
     <div>
             <Row className="justify-content-start ">
@@ -35,7 +38,7 @@ export default function AdminAddSubCategory() {
             </Row>
             <Row>
                 <Col sm="8" className="d-flex justify-content-end ">
-                    <button className="btn-save d-inline mt-2 " onClick={handelSubmit}>حفظ التعديلات</button>
+                    <button className="btn-save d-inline mt-2" onClick={submit} disabled={busy}>{busy ? <BusyLabel label="جارى الحفظ..." /> : 'حفظ التعديلات'}</button>
                 </Col>
             </Row>
         </div>
