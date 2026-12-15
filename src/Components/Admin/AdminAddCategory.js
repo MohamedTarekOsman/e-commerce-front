@@ -1,6 +1,7 @@
 import React from 'react'
-import { Col, Row, Spinner } from 'react-bootstrap'
+import { Col, Row } from 'react-bootstrap'
 import AddCategoryHook from '../../Hook/category/add-category-hook';
+import { BusyLabel } from '../Utility/Skeleton'
 
 
 export default function AdminAddCategory() {
@@ -40,15 +41,10 @@ export default function AdminAddCategory() {
             </Row>
             <Row>
                 <Col sm="8" className="d-flex justify-content-end ">
-                    <button onClick={handelSubmit} className="btn-save d-inline mt-2 ">حفظ التعديلات</button>
+                    <button onClick={handelSubmit} className="btn-save d-inline mt-2" disabled={isPress && loading}>{isPress && loading ? <BusyLabel label="جارى الحفظ..." /> : 'حفظ التعديلات'}</button>
                 </Col>
             </Row>
             
-            <Row>
-            {
-                isPress?(loading?(<Spinner animation='border' variant='primary' className='m-auto mt-5'/>):null):null
-            }
-            </Row>
         </div>
   )
 }
