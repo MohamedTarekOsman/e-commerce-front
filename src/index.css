@@ -1742,3 +1742,40 @@ html[data-theme='dark'] .cat-text-header:hover {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
+/* ---------------- admin product card ---------------- */
+
+/* a real edge on all four sides: the card draws its own border and padding, so
+   the image, the buttons, the title and the price all sit inside it and none
+   of them can be cut by the card's own edge. */
+.admin-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  overflow: hidden;
+}
+
+.admin-card .admin-card-actions {
+  padding: 14px 14px 0;
+  margin: 0;
+}
+
+.admin-card .card-img {
+  margin: 6px 0 0;
+  height: 220px;
+}
+
+.admin-card .card-body {
+  padding: 12px 16px 18px;
+  margin-top: auto;
+}
+
+.admin-card .card-title {
+  margin-bottom: 10px;
+}
+
+.admin-card .card-meta {
+  padding-top: 2px;
+  gap: 6px 10px;
+}
