@@ -1,6 +1,6 @@
 /* eslint-disable no-unused-vars */
 import React, { useEffect, useState } from 'react'
-import { Container, FormControl, Nav, NavDropdown, Navbar } from 'react-bootstrap'
+import { FormControl, Nav, NavDropdown, Navbar } from 'react-bootstrap'
 import logo from "../../images/logo.png"
 import login from "../../images/login.png"
 import cart from "../../images/cart.png"
@@ -49,7 +49,7 @@ export default function NavBarLogin() {
     const [itemsNum] = GetAllUserCartHook()
   return (
     <Navbar className="app-navbar sticky-top" expand="lg">
-            <Container className="app-navbar-inner">
+            <div className="app-navbar-inner">
                 <Link to='/' className="app-brand" data-no-translate>
                         <img src={logo} alt='logo' className='logo' />
                 </Link>
@@ -98,7 +98,7 @@ export default function NavBarLogin() {
                         </Link>
                     </Nav>
                 </Navbar.Collapse>
-            </Container>
+            </div>
         </Navbar>
   )
 }

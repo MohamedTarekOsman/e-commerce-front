@@ -158,9 +158,32 @@ a:hover {
   min-height: var(--nav-height);
 }
 
+/* Full width bar: the row spans the whole viewport instead of sitting in a
+   centred container, with a small inset so nothing touches the screen edge. */
 .app-navbar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 10px;
   row-gap: 6px;
+  width: 100%;
+  padding-inline: 16px;
+}
+
+.app-navbar .navbar-collapse {
+  flex: 1 1 auto;
+}
+
+@media (min-width: 992px) {
+  .app-brand { order: 1; }
+  .app-navbar .navbar-collapse { order: 2; }
+  .nav-controls { order: 3; }
+
+  /* the search takes the free space so the bar fills edge to edge */
+  .app-navbar .nav-search {
+    flex: 1 1 auto;
+    max-width: none;
+  }
 }
 
 .app-brand {
@@ -579,9 +602,15 @@ html[data-theme='dark'] .brand-card-img {
   padding: 26px 0 18px;
 }
 
+.app-footer-inner {
+  width: 100%;
+  padding-inline: 16px;
+}
+
 .app-footer-row {
   row-gap: 18px;
   align-items: center;
+  margin-inline: 0;
 }
 
 .app-footer-title {
@@ -1248,6 +1277,11 @@ html[data-theme='dark'] [style*='979797'] {
 @media (max-width: 991.98px) {
   .app-navbar .navbar-collapse {
     padding-top: 10px;
+  }
+
+  /* brand at one edge, the switches and menu at the other */
+  .nav-controls {
+    margin-inline-start: auto;
   }
 
   .nav-search {

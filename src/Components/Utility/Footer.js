@@ -1,5 +1,5 @@
 import React from 'react'
-import { Container, Col ,Row} from "react-bootstrap";
+import { Col ,Row} from "react-bootstrap";
 import facebook from "../../images/facebook.png";
 import instagram from "../../images/instagram.png";
 import twitter from "../../images/twitter.png";
@@ -8,7 +8,7 @@ import phone from "../../images/phone.png";
 export default function Footer() {
   return (
     <footer className="app-footer">
-      <Container>
+      <div className="app-footer-inner">
         <Row className="app-footer-row">
           <Col xs="12" md="5" className="app-footer-brand">
             <div className="app-footer-title" data-no-translate>E-Commerce</div>
@@ -31,7 +31,7 @@ export default function Footer() {
             </div>
           </Col>
         </Row>
-      </Container>
+      </div>
     </footer>
   )
 }
