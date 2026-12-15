@@ -29,12 +29,15 @@ export const getAllUserCartItems = () => async (dispatch) => {
             type: GET_ALL_USER_CART,
             payload: response,
         })
+        // hand the answer back so the cart page reads the same list it renders
+        return response
 
     } catch (e) {
         dispatch({
             type: GET_ALL_USER_CART,
             payload: e.response,
         })
+        return e.response
     }
 }
 
