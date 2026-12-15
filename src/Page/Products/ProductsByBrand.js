@@ -10,7 +10,7 @@ const ProductsByBrand = () => {
 
     const { id } = useParams()
 
-    const [items, pagination, onPress] = ViewAllProductsBarndHook(id)
+    const [items, pagination, onPress, loading] = ViewAllProductsBarndHook(id)
     if (pagination)
         var pageCount = pagination
     else
@@ -23,8 +23,8 @@ const ProductsByBrand = () => {
                 <Row className='d-flex flex-row'>
 
                     <Col sm="12" >
-                        <CardProductContainer products={items} title="" btntitle="" />
-                        {items.length === 0 ? (
+                        <CardProductContainer products={items} loading={loading} title="" btntitle="" />
+                        {!loading && items.length === 0 ? (
                             <div className="text-center my-5">
                                 <p>لا توجد منتجات لهذه الماركة حالياً.</p>
                                 <Link to="/products">تصفح كل المنتجات</Link>
