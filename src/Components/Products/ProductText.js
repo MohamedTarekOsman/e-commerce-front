@@ -63,12 +63,12 @@ export default function ProductText() {
           <Col md="12">
           {
               items.priceAfterDiscount>1?(
-                  <div style={{marginBottom:"20px"}}><span style={{textDecorationLine:"line-through",color:"red"}}> {items.price} </span> {items.priceAfterDiscount} جنيه</div>
-              ):<div style={{marginBottom:"20px"}}>{items.price} جنيه</div>
+                  <div className="product-price-row" style={{marginBottom:"20px"}}><span className="price-old">{items.price}</span>{items.priceAfterDiscount} جنيه</div>
+              ):<div className="product-price-row" style={{marginBottom:"20px"}}>{items.price} جنيه</div>
           }
             <div onClick={addToCartHandel} className="product-cart-add px-3 py-3 d-inline mx-3">اضف للعربة</div>
           </Col>
         </Row>
       </div>
     )
-                }
+}
