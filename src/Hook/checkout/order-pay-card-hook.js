@@ -9,6 +9,10 @@ import GetAllUserCartHook from './../cart/get-all-user-cart-hook';
 const OrderPayCardHook = (addressDetalis) => {
 
     const [loading, setLoading] = useState(true);
+    // what the card step is doing, so the page can say it instead of leaving the
+    // customer on a screen that looks like the button did nothing
+    const [cardState, setCardState] = useState('idle');
+    const [paymentUrl, setPaymentUrl] = useState('');
     const dispatch = useDispatch()
     const [, , , , , cartID] = GetAllUserCartHook()
 
@@ -22,10 +26,12 @@ const OrderPayCardHook = (addressDetalis) => {
             notify("من فضلك اختر عنوان اولا", "warn")
             return
         }
+        setCardState('loading')
+        setPaymentUrl('')
         setLoading(true)
         await dispatch(createOrderCARD(cartID, {
             shippingAddress: {
-                details: addressDetalis.alias,
+                details: addressDetalis.details,
                 phone: addressDetalis.phone,
                 city: "",
                 postalCode: ""
@@ -40,20 +46,26 @@ const OrderPayCardHook = (addressDetalis) => {
     const resOrderCard = useSelector(state => state.checkoutReducer.createOrderCard)
     useEffect(() => {
         if (loading === false) {
-            if (resOrderCard && resOrderCard.status === "success") {
-                if (resOrderCard.session.url) {
-                    window.open(resOrderCard.session.url)
+            if (resOrderCard && resOrderCard.status === "success" && resOrderCard.session && resOrderCard.session.url) {
+                const url = resOrderCard.session.url
+                setPaymentUrl(url)
+                const win = window.open(url)
+                if (win) {
+                    setCardState('redirected')
+                    notify("تم فتح صفحة الدفع فى نافذة جديدة", "success")
+                } else {
+                    setCardState('popup-blocked')
+                    notify("المتصفح منع فتح صفحة الدفع، اضغط على الرابط بالاسفل", "warn")
                 }
             } else {
+                setCardState('failed')
                 notify("فشل فى اكمال الطلب من فضلك حاول مره اخرى", "warn")
             }
         }
     }, [loading])
 
 
-    return [handelCreateOrderCARD]
-
-
+    return [handelCreateOrderCARD, cardState, paymentUrl]
 }
 
 export default OrderPayCardHook
