@@ -173,6 +173,11 @@ export const AR_TO_EN = {
   "تم فتح صفحة الدفع فى نافذة جديدة": "The payment page opened in a new window",
   "المتصفح منع فتح صفحة الدفع، اضغط على الرابط بالاسفل": "The browser blocked the payment page; press the link below",
   "جارى التحويل...": "Starting the payment...",
+  "بنأكد عملية الدفع...": "Confirming your payment...",
+  "لسه ما وصلناش تأكيد الدفع. لو المبلغ اتخصم، الطلب هيتسجل خلال لحظات وحدّث الصفحة.": "We have not received the payment confirmation yet. If you were charged, the order records in a moment; refresh the page.",
+  "جارى تحميل الطلبات...": "Loading your orders...",
+  "تعذر تحميل الطلبات.": "Your orders could not be loaded.",
+  "حاول تانى": "Try again",
   "الايميل:": "Email:",
   "تغير كملة المرور": "Change your password",
   "ادخل كلمة المرور القديمة": "Enter the current password",
@@ -326,6 +331,7 @@ export const AR_PATTERNS = [
   { re: /^(\d+)\s+تقييم$/, to: (m) => `${m[1]} reviews` },
   { re: /^عدد الطلبات\s+#\s*(\d+)$/, to: (m) => `Orders #${m[1]}` },
   { re: /^طلب رقم\s*#\s*(\d+)\s*\.\.\.\s*تم بتاريخ\s*(.+)$/, to: (m) => `Order #${m[1]} ...placed on ${m[2]}` },
+  { re: /^تم استلام الدفع بنجاح\. طلبك رقم\s*#\s*(\d+)\s*مدفوع بمبلغ\s*(.+?)\s*جنيه\.$/, to: (m) => `Payment received. Order #${m[1]} is paid, total ${m[2]} EGP.` },
 ];
 
 export const translateValue = (value) => {
