@@ -3,7 +3,6 @@ import React from 'react'
 import { Col, Row } from 'react-bootstrap';
 import ReactStars from "react-rating-stars-component";
 import AddRateHook from '../../Hook/review/add-rate-hook';
-import { ToastContainer } from 'react-toastify';
 import { useParams } from 'react-router-dom';
 
 const RatePost = () => {
@@ -54,7 +53,6 @@ const RatePost = () => {
           </div>
         </Col>
       </Row>
-      <ToastContainer />
 
     </div>
   )

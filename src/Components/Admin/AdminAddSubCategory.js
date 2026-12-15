@@ -1,7 +1,6 @@
 /* eslint-disable no-unused-vars */
 import React from 'react'
 import { Col, Row } from 'react-bootstrap'
-import { ToastContainer } from 'react-toastify'
 import addSubCategoryhook from '../../Hook/subcategory/add-subcategory-hook'
 
 
@@ -39,7 +38,6 @@ export default function AdminAddSubCategory() {
                     <button className="btn-save d-inline mt-2 " onClick={handelSubmit}>حفظ التعديلات</button>
                 </Col>
             </Row>
-            <ToastContainer/>
         </div>
   )
 }

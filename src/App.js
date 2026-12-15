@@ -2,6 +2,7 @@
 import React from 'react'
 import HomePage from './Page/Home/HomePage'
 import { BrowserRouter,Route,Routes } from 'react-router-dom'
+import { ToastContainer } from 'react-toastify'
 import NavBarLogin from './Components/Utility/NavBarLogin'
 import Footer from './Components/Utility/Footer'
 import LoginPage from './Page/Auth/LoginPage'
@@ -35,8 +36,13 @@ import ProtectedRouteHook from './Hook/auth/protected-route-hook'
 import ProtectedRoute from './Components/Utility/ProtectedRoute'
 import ProductsByCategory from './Page/Products/ProductsByCategory'
 import ProductsByBrand from './Page/Products/ProductsByBrand'
+import { useTheme } from './theme/ThemeProvider'
+import { useI18n } from './i18n/I18nProvider'
+
 export default function App() {
   const [isUser, isAdmin, userData] = ProtectedRouteHook()
+  const { isDark } = useTheme()
+  const { isRtl } = useI18n()
   return (
     <>
       <BrowserRouter>
@@ -81,6 +87,19 @@ export default function App() {
 
           </Routes>
           <Footer/>
+          {/* The only toast container in the app: one place, one look, no repeats. */}
+          <ToastContainer
+              position="top-center"
+              autoClose={3000}
+              limit={3}
+              newestOnTop
+              closeOnClick
+              pauseOnHover
+              draggable
+              theme={isDark ? 'dark' : 'light'}
+              rtl={isRtl}
+              className="app-toast-container"
+          />
       </BrowserRouter>
     </>
   )

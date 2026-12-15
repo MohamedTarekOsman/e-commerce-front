@@ -2,7 +2,6 @@ import React from 'react'
 import { Col, Container, Row, Spinner } from 'react-bootstrap'
 import {Link} from "react-router-dom"
 import LoginHook from '../../Hook/auth/login-hook'
-import { ToastContainer } from 'react-toastify';
 export default function LoginPage() {
     const [email,password,loading,,onChangeEmail,onChangePassword,onSubmit] =LoginHook();
   return (
@@ -44,7 +43,6 @@ export default function LoginPage() {
                         </label>
                     </Col>
                 </Row>
-                <ToastContainer/>
     </Container>
   )
 }

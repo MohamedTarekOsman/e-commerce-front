@@ -3,7 +3,6 @@ import React, { useState } from 'react'
 import { Row, Col } from 'react-bootstrap'
 import ViewAddressesHook from './../../Hook/user/view-addresses-hook';
 import OrderPayCashHook from './../../Hook/checkout/order-pay-cash-hook';
-import { ToastContainer } from 'react-toastify';
 import notify from '../../Hook/useNotifaction';
 import OrderPayCardHook from '../../Hook/checkout/order-pay-card-hook';
 import GetAllUserCartHook from '../../Hook/cart/get-all-user-cart-hook';
@@ -100,7 +99,6 @@ const ChoosePayMethoud = () => {
                 <div onClick={handelPay} className="product-cart-add px-3 pt-2 d-inline me-2"> اتمام الشراء</div>
             </Col>
         </Row>
-        <ToastContainer />
     </div>
     )
 }

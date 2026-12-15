@@ -1,7 +1,6 @@
 import React from 'react'
 import { Row,Col, Spinner } from 'react-bootstrap'
 import AddBrandHook from '../../Hook/brand/add-brand-hook'
-import { ToastContainer } from 'react-toastify'
 export default function AdminAddBrand() {
     const [img,name,loading,isPress,onImageChange,handelSubmit,onChangeName]=AddBrandHook()
   return (
@@ -46,7 +45,6 @@ export default function AdminAddBrand() {
                 isPress?(loading?(<Spinner animation='border' variant='primary' className='m-auto mt-5'/>):null):null
             }
             </Row>
-            <ToastContainer/>
         </div>
   )
 }

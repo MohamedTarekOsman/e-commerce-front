@@ -1,6 +1,5 @@
 import React from 'react'
 import { Col, Row, Spinner } from 'react-bootstrap'
-import { ToastContainer } from 'react-toastify';
 import AddCategoryHook from '../../Hook/category/add-category-hook';
 
 
@@ -50,7 +49,6 @@ export default function AdminAddCategory() {
                 isPress?(loading?(<Spinner animation='border' variant='primary' className='m-auto mt-5'/>):null):null
             }
             </Row>
-            <ToastContainer/>
         </div>
   )
 }

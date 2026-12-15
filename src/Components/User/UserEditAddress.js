@@ -1,7 +1,6 @@
 import React from 'react'
 import { Row,Col } from 'react-bootstrap'
 import { useParams } from 'react-router-dom'
-import { ToastContainer } from 'react-toastify'
 import EditAddressHook from '../../Hook/user/edit-address-hook'
 export default function UserEditAddress() {
     const { id } = useParams()
@@ -40,8 +39,6 @@ export default function UserEditAddress() {
                     <button onClick={handelEdit} className="btn-save d-inline mt-2 ">حفظ تعديل العنوان</button>
                 </Col>
             </Row>
-            <ToastContainer />
         </div>
     )
 }
-

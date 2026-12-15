@@ -1,6 +1,5 @@
 import React from 'react'
 import { Row,Col } from 'react-bootstrap'
-import { ToastContainer } from 'react-toastify'
 import AddAddressHook from '../../Hook/user/add-address-hook'
 
 export default function UserAddAddress() {
@@ -39,7 +38,6 @@ export default function UserAddAddress() {
                     <button onClick={onSubmit} className="btn-save d-inline mt-2 ">اضافة عنوان</button>
                 </Col>
             </Row>
-            <ToastContainer />
         </div>
     )
 }
