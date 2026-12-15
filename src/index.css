@@ -1706,3 +1706,20 @@ html[data-theme='dark'] .cat-text-header:hover {
 .nav-action {
   min-height: 44px;
 }
+
+/* the rating sits on its own line when the card is narrow, and the price keeps
+   its currency beside the number instead of leaving it behind on a wrap */
+.card-meta {
+  align-items: flex-end;
+}
+
+.card-price-wrap {
+  white-space: nowrap;
+  margin-inline-start: auto;
+}
+
+.card-price .price-old {
+  font-size: 12px;
+  font-weight: 700;
+  margin-inline-end: 4px;
+}
