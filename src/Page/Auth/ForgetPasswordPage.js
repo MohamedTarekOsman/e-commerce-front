@@ -1,6 +1,5 @@
 import React from 'react'
 import { Col, Container, Row, Spinner } from 'react-bootstrap'
-import { ToastContainer } from 'react-toastify';
 import ForgetPasswordHook from '../../Hook/auth/forget-password-hook';
 export default function ForgetPasswordPage() {
     const [onChangeEmail,email,loading,onSubmit]=ForgetPasswordHook();
@@ -22,7 +21,6 @@ export default function ForgetPasswordPage() {
                         </button>
                     </Col>
                 </Row>
-                <ToastContainer/>
     </Container>
   )
 }
