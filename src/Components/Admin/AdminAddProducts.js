@@ -63,7 +63,7 @@ export default function AdminAddProducts() {
                         placeholder="الكمية المتاحة"
                     />
                     <select name="cat"className="select input-form-area mt-3 px-2" onChange={onSeletCategory}>
-                        <option value="0">التصنيف الرئيسي</option>
+                        <option value="0">{category.data ? 'التصنيف الرئيسي' : 'جارى تحميل التصنيفات...'}</option>
                         {
                             category.data?(
                                 category.data.map((item,index)=><option value={item._id} key={index}>{item.name}</option>)
@@ -83,7 +83,7 @@ export default function AdminAddProducts() {
                     <select
                         name="brand"
                         className="select input-form-area mt-3 px-2"  onChange={onSeletBrand}>
-                        <option value="0">اختر ماركه</option>
+                        <option value="0">{brand.data ? 'اختر ماركه' : 'جارى تحميل الماركات...'}</option>
                         {
                             brand.data?(
                                 brand.data.map((item,index)=><option value={item._id} key={index}>{item.name}</option>)
