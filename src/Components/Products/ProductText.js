@@ -4,7 +4,6 @@ import { Col, Row } from 'react-bootstrap'
 import { useParams } from 'react-router-dom';
 import ViewProductDetailsHook from '../../Hook/products/view-product-details-hook';
 import AddToCartHook from '../../Hook/cart/add-to-cart-hook';
-import { ToastContainer } from 'react-toastify';
 
 export default function ProductText() {
     const {id}=useParams()
@@ -38,11 +37,15 @@ export default function ProductText() {
                   key={index}
                   onClick={() => colorClick(index, color)}
                   className="color ms-2"
-                  style={{ backgroundColor: color, border: indexColor === index ? '5px solid black' : 'none' }}></div>)
+                  style={{ backgroundColor: color, border: indexColor === index ? '3px solid var(--brand)' : 'none' }}></div>)
               })) : null
             }
   
-        <div className="cat-text d-inline">الكمية المتاحة : {items.quantity} </div>
+          </Col>
+        </Row>
+        <Row>
+          <Col md="8" className="mt-2">
+            <div className="cat-text">الكمية المتاحة : {items.quantity}</div>
           </Col>
         </Row>
   
@@ -66,7 +69,6 @@ export default function ProductText() {
             <div onClick={addToCartHandel} className="product-cart-add px-3 py-3 d-inline mx-3">اضف للعربة</div>
           </Col>
         </Row>
-        <ToastContainer />
       </div>
     )
-}
+                }
