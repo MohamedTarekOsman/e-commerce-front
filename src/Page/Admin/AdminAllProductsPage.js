@@ -15,10 +15,10 @@ export default function AdminAllProductsPage  () {
   return (
     <Container style={{minHeight:"100vh"}}>
         <Row>
-            <Col sm="3" xs="2" md="2">
+            <Col xs="12" md="3" lg="2">
                 <AdminSideBar/>
             </Col>
-            <Col  sm="9" xs="10" md="10">
+            <Col xs="12" md="9" lg="10">
                 <AdminAllProductes products={items}/>
                 <Pagination pageCount={pageCount} onPress={onPress}/>
             </Col>
