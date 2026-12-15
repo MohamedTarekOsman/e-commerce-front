@@ -39,7 +39,7 @@ export default function AdminAllProductsCard({item}) {
                     borderRadius: "8px",
                     border:"none",
                     borderBottom:"1px solid gray",
-                    backgroundColor: "#FFFFFF",
+                    backgroundColor: "var(--surface)",
                 }}>
                 <Row className="d-flex justify-content-center px-2">
                     <Col className=" d-flex justify-content-between my-1" >
@@ -49,7 +49,7 @@ export default function AdminAllProductsCard({item}) {
                 </Link>
                     </Col>
                 </Row>
-                <Link to={`/products/${item._id}`} style={{ textDecoration: "none",color:"green" }}>
+                <Link to={`/products/${item._id}`} style={{ textDecoration: "none",color:"var(--success)" }}>
                     <Card.Img style={{ height: "228px", width: "100%" }} src={item.imageCover} />
                     <Card.Body>
                         <Card.Title style={{maxHeight:"20px",overflow:"hidden"}}>
