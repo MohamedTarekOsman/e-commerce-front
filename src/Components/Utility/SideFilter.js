@@ -12,17 +12,17 @@ export default function SideFilter() {
         <Row>
           <div className="d-flex flex-column mt-2">
             <div className="filter-title">الفئة</div>
-            <div className="d-flex mt-3">
+            <label className="filter-row">
               <input type="checkbox" value="0" onChange={clickCategory}/>
               <div className="filter-sub me-2 ">الكل</div>
-            </div>
+            </label>
             {
               category?(
                 category.map((item,index)=>
-              <div className="d-flex mt-3" key={index}>
+              <label className="filter-row" key={index}>
                 <input type="checkbox" onChange={clickCategory} value={item._id} />
                 <div className="filter-sub me-2 ">{item.name}</div>
-              </div>
+              </label>
               )
               ):<h6>لا توجد تصنيفات</h6>
             }
@@ -30,17 +30,17 @@ export default function SideFilter() {
   
           <div className="d-flex flex-column mt-2">
             <div className="filter-title mt-3">الماركة</div>
-            <div className="d-flex mt-3">
+            <label className="filter-row">
               <input type="checkbox" value="0"onChange={clickBrand} />
               <div className="filter-sub me-2 ">الكل</div>
-            </div>
+            </label>
             {
               brand?(
                 brand.map((item,index)=>
-              <div className="d-flex mt-3" key={index}>
+              <label className="filter-row" key={index}>
                 <input type="checkbox" onChange={clickBrand} value={item._id} />
                 <div className="filter-sub me-2 ">{item.name}</div>
-              </div>
+              </label>
               )
               ):<h6>لا توجد ماركات</h6>
             }
