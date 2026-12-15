@@ -43,7 +43,7 @@ export default function ProductCard({item,favProd}) {
                         </div>
                     </Card.Title>
                     <Card.Text>
-                        <div className="d-flex justify-content-between ">
+                        <div className="d-flex justify-content-between card-meta">
                             <div className="d-flex">
                                 <img
                                     className=""
