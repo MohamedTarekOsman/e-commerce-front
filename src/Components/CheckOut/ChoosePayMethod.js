@@ -11,7 +11,7 @@ const ChoosePayMethoud = () => {
 
     const [res] = ViewAddressesHook()
     const [handelChooseAddress, addressDetalis, handelCreateOrderCash] = OrderPayCashHook()
-    const [handelCreateOrderCARD] = OrderPayCardHook(addressDetalis)
+    const [handelCreateOrderCARD, cardState, paymentUrl] = OrderPayCardHook(addressDetalis)
     const [, , totalCartPrice, , totalCartPriceAfterDiscount,] = GetAllUserCartHook()
 
     const [type, setType] = useState('')
@@ -96,9 +96,40 @@ const ChoosePayMethoud = () => {
                     }
 
                 </div>
-                <div onClick={handelPay} className="product-cart-add px-3 pt-2 d-inline me-2"> اتمام الشراء</div>
+                <div onClick={handelPay} className="product-cart-add px-3 pt-2 d-inline me-2">{cardState === "loading" ? "جارى التحويل..." : "اتمام الشراء"}</div>
             </Col>
         </Row>
+
+        {cardState === "failed" && (
+            <Row className="mt-3">
+                <Col xs="12">
+                    <div className="checkout-note checkout-note-error">
+                        تعذر بدء الدفع بالبطاقة، ولم يتم انشاء الطلب. جرب الدفع عند الاستلام.
+                    </div>
+                </Col>
+            </Row>
+        )}
+
+        {cardState === "popup-blocked" && paymentUrl !== "" && (
+            <Row className="mt-3">
+                <Col xs="12">
+                    <div className="checkout-note">
+                        المتصفح منع فتح صفحة الدفع.{" "}
+                        <a href={paymentUrl} target="_blank" rel="noreferrer">اضغط هنا لاكمال الدفع</a>
+                    </div>
+                </Col>
+            </Row>
+        )}
+
+        {cardState === "redirected" && (
+            <Row className="mt-3">
+                <Col xs="12">
+                    <div className="checkout-note">
+                        تم فتح صفحة الدفع فى نافذة جديدة. اكمل الدفع هناك ليتحول الطلب لمدفوع.
+                    </div>
+                </Col>
+            </Row>
+        )}
     </div>
     )
 }
