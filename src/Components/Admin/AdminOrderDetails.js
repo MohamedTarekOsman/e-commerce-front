@@ -83,6 +83,26 @@ export default function AdminOrderDetails() {
                         {orderData ? orderData.user ? orderData.user.email : '' : ''}
                     </div>
                 </Col>
+                <Col xs="12" className="d-flex">
+                    <div
+                        style={{
+                            color: "var(--text-2)",
+                            fontFamily: "Almarai",
+                            fontSize: "16px",
+                        }}>
+                        العنوان:
+                    </div>
+
+                    <div
+                        style={{
+                            color: "var(--text-muted)",
+                            fontFamily: "Almarai",
+                            fontSize: "16px",
+                        }}
+                        className="mx-2">
+                        {orderData && orderData.shippingAddress ? orderData.shippingAddress.details : ''}
+                    </div>
+                </Col>
                 <div className="d-flex mt-2 justify-content-center">
                     <div>
                         <select
