@@ -496,7 +496,12 @@ html[data-theme='dark'] .slider-text {
 
 .card-img,
 .card-img-top {
-  object-fit: cover;
+  /* product shots are transparent cut-outs: fit the whole thing inside the
+     frame instead of cropping it, on a soft plate so the padding reads as
+     intentional */
+  object-fit: contain;
+  padding: 10px;
+  background: var(--surface-2);
   transition: transform 0.35s ease;
 }
 
@@ -512,7 +517,7 @@ html[data-theme='dark'] .brand-card-img {
 }
 
 .card:hover .card-img-top {
-  transform: scale(1.04);
+  transform: none;
 }
 
 .card-body {
@@ -754,6 +759,11 @@ html[data-theme='dark'] .brand-card-img {
 .image-gallery-slide {
   max-width: 100%;
   border-radius: var(--radius-lg);
+  background: var(--surface-2);
+}
+
+.image-gallery-image {
+  object-fit: contain !important;
 }
 
 .cat-text {
@@ -1020,7 +1030,8 @@ html[data-theme='dark'] .brand-card-img {
 }
 
 .cart-item-body img {
-  object-fit: cover;
+  object-fit: contain;
+  background: var(--surface-2);
   border-radius: 12px;
   margin: 12px 0;
 }
@@ -1705,4 +1716,21 @@ html[data-theme='dark'] .cat-text-header:hover {
 
 .nav-action {
   min-height: 44px;
+}
+
+/* the rating sits on its own line when the card is narrow, and the price keeps
+   its currency beside the number instead of leaving it behind on a wrap */
+.card-meta {
+  align-items: flex-end;
+}
+
+.card-price-wrap {
+  white-space: nowrap;
+  margin-inline-start: auto;
+}
+
+.card-price .price-old {
+  font-size: 12px;
+  font-weight: 700;
+  margin-inline-end: 4px;
 }
