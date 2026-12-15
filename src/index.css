@@ -136,11 +136,14 @@ a:hover {
   min-height: 60vh;
 }
 
+/* The mark is 144x98, so the box follows its own ratio: a fixed square box with
+   object-fit: cover cropped the wordmark down to "appy sho". */
 .logo {
-  height: 44px;
-  width: 48px;
-  border-radius: 10px;
-  object-fit: cover;
+  height: 40px;
+  width: auto;
+  max-width: 160px;
+  border-radius: 8px;
+  object-fit: contain;
 }
 
 .login-img {
