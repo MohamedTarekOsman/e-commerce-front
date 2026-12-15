@@ -1803,3 +1803,44 @@ html[data-theme='dark'] .cat-text-header:hover {
   color: var(--brand);
   text-decoration: underline;
 }
+
+/* ---------------- orders page states ---------------- */
+
+/* the orders page says what it is doing instead of claiming the customer has no
+   orders while the request is still in flight. */
+.orders-note {
+  align-items: center;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-2);
+  display: flex;
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0 0 16px;
+  padding: 12px 16px;
+}
+
+.orders-note-paid {
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.orders-note-warn {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.orders-loading {
+  align-items: center;
+  color: var(--text-2);
+  display: flex;
+  font-size: 15px;
+  padding: 20px 4px;
+}
+
+.orders-retry {
+  color: var(--brand);
+  cursor: pointer;
+  text-decoration: underline;
+}

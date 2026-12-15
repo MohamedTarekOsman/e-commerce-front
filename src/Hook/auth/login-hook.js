@@ -45,8 +45,11 @@ const LoginHook=()=>{
             localStorage.setItem('token',res.token)
             localStorage.setItem('user',JSON.stringify(res.data))
             notify("تم تسجيل الدخول بنجاح","success")
+            // go back to the page that sent the visitor here, if any
+            const back = new URLSearchParams(window.location.search).get('redirect')
+            const target = back && back.startsWith('/') && !back.startsWith('//') ? back : '/'
             setTimeout(()=>{
-                window.location.href='/'
+                window.location.href=target
             },1000)
         }else{
             notify(loginError(res),"error")
