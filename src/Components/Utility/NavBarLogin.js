@@ -94,7 +94,8 @@ export default function NavBarLogin() {
                         <Link to='/cart' className="nav-action nav-cart">
                             <img src={cart} className="login-img" alt="" />
                             <span>العربه</span>
-                            <span className="nav-cart-badge">{itemsNum || 0}</span>
+                            {/* keyed on the count so the badge replays its pop when it changes */}
+                            <span key={itemsNum || 0} className="nav-cart-badge">{itemsNum || 0}</span>
                         </Link>
                     </Nav>
                 </Navbar.Collapse>
