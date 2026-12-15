@@ -1779,3 +1779,27 @@ html[data-theme='dark'] .cat-text-header:hover {
   padding-top: 2px;
   gap: 6px 10px;
 }
+
+/* ---------------- checkout notes ---------------- */
+
+/* a line the checkout page keeps on screen, so a customer is told what happened
+   instead of being left on a page where the button looked like it did nothing. */
+.checkout-note {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-2);
+  font-size: 15px;
+  line-height: 1.7;
+  padding: 12px 16px;
+}
+
+.checkout-note-error {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.checkout-note a {
+  color: var(--brand);
+  text-decoration: underline;
+}
