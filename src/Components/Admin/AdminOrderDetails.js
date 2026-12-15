@@ -4,7 +4,6 @@ import CartItem from '../Cart/CartItem'
 import { Col, Row } from 'react-bootstrap'
 import { useParams } from 'react-router-dom'
 import UserAllOrderItem from '../User/UserAllOrderItem'
-import { ToastContainer } from 'react-toastify'
 import GetOrderDetalisHook from '../../Hook/admin/get-order-detalis-hook'
 import ChangeOrderStatusHook from '../../Hook/admin/change-order-status-hook'
 
@@ -111,7 +110,6 @@ export default function AdminOrderDetails() {
                     </div>
                 </div>
             </Row>
-            <ToastContainer />
         </div>
     )
 }
