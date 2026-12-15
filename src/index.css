@@ -885,7 +885,11 @@ html[data-theme='dark'] .brand-card-img {
   padding: 14px 0 4px;
 }
 
-.chip {
+/* Scoped to .subcategory-chips: a UI library in the bundle also ships a
+   `.chip` rule that is injected after this file and would otherwise win. */
+.subcategory-chips .chip {
+  display: inline-flex;
+  align-items: center;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text-2);
@@ -898,20 +902,20 @@ html[data-theme='dark'] .brand-card-img {
   transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
 }
 
-.chip:hover:not(:disabled) {
+.subcategory-chips .chip:hover:not(:disabled) {
   border-color: var(--brand);
   color: var(--brand);
   background: var(--brand-soft);
 }
 
-.chip-active,
-.chip-active:hover:not(:disabled) {
+.subcategory-chips .chip-active,
+.subcategory-chips .chip-active:hover:not(:disabled) {
   background: var(--brand);
   border-color: var(--brand);
   color: var(--brand-contrast);
 }
 
-.chip:disabled {
+.subcategory-chips .chip:disabled {
   opacity: 0.6;
   cursor: default;
 }
