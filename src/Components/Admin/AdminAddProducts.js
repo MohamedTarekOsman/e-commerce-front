@@ -4,7 +4,6 @@ import Multiselect from 'multiselect-react-dropdown';
 import add from '../../images/add.png'
 import MultiImageInput from 'react-multiple-image-input';
 import { CompactPicker  } from 'react-color'
-import { ToastContainer } from 'react-toastify';
 import AdminAddProductsHook from '../../Hook/products/add-products-hook';
 
 export default function AdminAddProducts() {
@@ -108,7 +107,6 @@ export default function AdminAddProducts() {
                     <button className="btn-save d-inline mt-2" onClick={handelSubmit}>حفظ التعديلات</button>
                 </Col>
             </Row>
-            <ToastContainer/>
     </>
   )
-}
+                        }
