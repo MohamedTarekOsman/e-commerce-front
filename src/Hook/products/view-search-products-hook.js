@@ -1,10 +1,11 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import {useDispatch, useSelector} from 'react-redux'
 import { getAllProductsSearch } from '../../Redux/actions/productsAction'
 const ViewSearchProductsHook = () => {
     let limit=12
     const dispatch=useDispatch()
+    const [loading,setLoading]=useState(true)
 
     const getProduct=async()=>{
         let priceFromSrting="", priceToSrting="";
@@ -37,7 +38,9 @@ const ViewSearchProductsHook = () => {
         }
 
         sortData()
+        setLoading(true)
         await dispatch(getAllProductsSearch(`sort=${sort}&limit=${limit}&keyword=${word}&${queryCat}&${brandCat}${priceFromSrting}${priceToSrting}`))
+        setLoading(false)
     }
 
     useEffect(()=>{
@@ -112,7 +115,9 @@ const ViewSearchProductsHook = () => {
         }
 
         sortData()
+        setLoading(true)
         await dispatch(getAllProductsSearch(`sort=${sort}&limit=${limit}&page=${page}&keyword=${word}&${queryCat}&${brandCat}${priceFromSrting}${priceToSrting}`))
+        setLoading(false)
     }
 
     //sort
@@ -138,7 +143,7 @@ const ViewSearchProductsHook = () => {
         
         
     }
-    return[items,pagination,onPress,getProduct,results]
+    return[items,pagination,onPress,getProduct,results,loading]
 }
 
 export default ViewSearchProductsHook
