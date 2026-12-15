@@ -1,6 +1,5 @@
 import React from 'react'
 import { Col, Container, Row, Spinner } from 'react-bootstrap'
-import { ToastContainer } from 'react-toastify'
 import ResetPasswordHook from '../../Hook/auth/reset-password-hook'
 
 const ResetPasswordPage = () => {
@@ -29,7 +28,6 @@ const ResetPasswordPage = () => {
             </button>
         </Col> 
     </Row>
-    <ToastContainer />
 </Container>
   )
 }
