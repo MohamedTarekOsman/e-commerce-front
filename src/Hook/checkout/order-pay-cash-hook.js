@@ -54,7 +54,7 @@ const OrderPayCashHook = () => {
         setLoadingCreate(true)
         await dispatch(createOrderCash(cartID, {
             shippingAddress: {
-                details: addressDetalis.alies,
+                details: addressDetalis.details,
                 phone: addressDetalis.phone,
                 city: "",
                 postalCode: ""
