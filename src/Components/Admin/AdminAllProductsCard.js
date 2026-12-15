@@ -33,18 +33,15 @@ export default function AdminAllProductsCard({item}) {
         </Modal.Footer>
       </Modal>
             <Card
-                className="my-2"
+                className="my-2 admin-card"
                 style={{
                     width: "100%",
                     minHeight: "350px",
-                    borderRadius: "8px",
-                    border:"none",
-                    borderBottom:"1px solid gray",
                     backgroundColor: "var(--surface)",
                 }}>
-                <Row className="d-flex justify-content-center px-2">
+                <Row className="d-flex justify-content-center admin-card-actions">
                     <Col className=" d-flex justify-content-between my-1" >
-                        <div className="d-inline btn btn-danger" onClick={handleShow} style={{marginTop:"-2%"}}>ازاله</div>
+                        <div className="d-inline btn btn-danger" onClick={handleShow}>ازاله</div>
                 <Link to={`/admin/editproduct/${item._id}`} style={{ textDecoration: "none" }}>
                         <div className="d-inline btn btn-primary">تعديل</div>
                 </Link>
