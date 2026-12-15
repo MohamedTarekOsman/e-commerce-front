@@ -1,6 +1,7 @@
 import React from 'react'
-import { Row,Col, Spinner } from 'react-bootstrap'
+import { Row,Col } from 'react-bootstrap'
 import AddBrandHook from '../../Hook/brand/add-brand-hook'
+import { BusyLabel } from '../Utility/Skeleton'
 export default function AdminAddBrand() {
     const [img,name,loading,isPress,onImageChange,handelSubmit,onChangeName]=AddBrandHook()
   return (
@@ -37,13 +38,8 @@ export default function AdminAddBrand() {
             </Row>
             <Row>
                 <Col sm="8" className="d-flex justify-content-end ">
-                    <button onClick={handelSubmit} className="btn-save d-inline mt-2 ">حفظ التعديلات</button>
+                    <button onClick={handelSubmit} className="btn-save d-inline mt-2" disabled={isPress && loading}>{isPress && loading ? <BusyLabel label="جارى الحفظ..." /> : 'حفظ التعديلات'}</button>
                 </Col>
-            </Row>
-            <Row>
-            {
-                isPress?(loading?(<Spinner animation='border' variant='primary' className='m-auto mt-5'/>):null):null
-            }
             </Row>
         </div>
   )
