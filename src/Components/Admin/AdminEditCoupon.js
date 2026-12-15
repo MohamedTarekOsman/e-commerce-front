@@ -1,6 +1,5 @@
 import React from 'react'
 import { Row, Col } from 'react-bootstrap';
-import { ToastContainer } from 'react-toastify';
 import EditCouponHook from '../../Hook/coupon/edit-coupon-hook';
 import { useParams } from 'react-router-dom';
 
@@ -46,7 +45,6 @@ const AdminEditCoupon = () => {
             </Row>
 
 
-            <ToastContainer />
         </div>
     )
 }
