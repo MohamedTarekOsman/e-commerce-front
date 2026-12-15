@@ -1734,3 +1734,11 @@ html[data-theme='dark'] .cat-text-header:hover {
   font-weight: 700;
   margin-inline-end: 4px;
 }
+
+/* a product title gets two lines and no more, in the shop and in the admin list */
+.card-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
