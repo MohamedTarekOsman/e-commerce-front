@@ -1695,3 +1695,14 @@ html[data-theme='dark'] .cat-text-header:hover {
   color: var(--danger);
   font-size: 0.85em;
 }
+
+/* the category strip links and the nav actions are finger targets too */
+.cat-header a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+}
+
+.nav-action {
+  min-height: 44px;
+}
