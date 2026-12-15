@@ -10,9 +10,7 @@ export default function CartPage() {
     return (
     <Container style={{ minHeight: '670px' }}>
         <Row>
-        <Row className='d-flex justify-content-center'>
             <div className='cart-title mt-4'>عربة التسوق</div>
-        </Row>
             <Col xs="12" md="9">
                 {
                     cartItems.length >= 1 ? (cartItems.map((item, index) => {
@@ -22,7 +20,7 @@ export default function CartPage() {
 
     </Col>
 
-            <Col xs="6" md="3">
+            <Col xs="12" md="3">
                 <CartCheckOut cartItems={cartItems} couponNameRes={couponNameRes} totalCartPriceAfterDiscount={totalCartPriceAfterDiscount} totalCartPrice={totalCartPrice} />
             </Col>
         </Row>
