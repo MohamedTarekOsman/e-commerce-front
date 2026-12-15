@@ -1,7 +1,6 @@
 import React from 'react'
 import { Row, Col, Button, Modal } from 'react-bootstrap'
 import deleteicon from '../../images/edit.png'
-import { ToastContainer } from 'react-toastify'
 import ProfileHook from '../../Hook/user/profile-hook'
 export default function UserProfile() {
     const [user, show, handleClose, handleShow, handelSubmit, name, email, phone, onChangeName, onChangeEmail, onChangePhone, changePassword, oldPassword, newPassword, confirmNewPassword, onChangeOldPass, onChangeNewPass, onChangeConfirmPass] = ProfileHook()
@@ -113,7 +112,6 @@ export default function UserProfile() {
                     </Col>
                 </Row>
             </div>
-            <ToastContainer />
         </div>
     )
 }
