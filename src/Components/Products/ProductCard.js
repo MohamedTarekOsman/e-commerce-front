@@ -5,7 +5,6 @@ import { Card, Col } from 'react-bootstrap'
 import rate from "../../images/rate.png"
 import { Link } from 'react-router-dom'
 import ProductCardHook from '../../Hook/products/product-card-hook'
-import { ToastContainer } from 'react-toastify'
 export default function ProductCard({item,favProd}) {
 
     const [removeToWishListData, addToWishListData, handelFav, favImg] = ProductCardHook(item, favProd)
@@ -70,7 +69,6 @@ export default function ProductCard({item,favProd}) {
                     </Card.Text>
                 </Card.Body>
             </Card>
-            <ToastContainer />
         </Col>
   )
 }
