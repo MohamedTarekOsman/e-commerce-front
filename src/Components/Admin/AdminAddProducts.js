@@ -5,10 +5,13 @@ import add from '../../images/add.png'
 import MultiImageInput from 'react-multiple-image-input';
 import { CompactPicker  } from 'react-color'
 import AdminAddProductsHook from '../../Hook/products/add-products-hook';
+import { BusyLabel } from '../Utility/Skeleton'
+import useBusy from '../../Hook/utility/use-busy'
 
 export default function AdminAddProducts() {
 
     const  [onChangeDesName, onChangeQty, onChangeColor, onChangePriceAfter, onChangePriceBefor, onChangeProdName, showColor, category, brand, priceAftr, images, setImages, onSelect, onRemove, options, handelChangeComplete, removeColor, onSeletCategory, handelSubmit, onSeletBrand, colors, priceBefore, qty, prodDescription, prodName]=AdminAddProductsHook()
+    const [submit, busy] = useBusy(handelSubmit)
   return (
     <>
             <Row className="justify-content-start ">
@@ -104,9 +107,9 @@ export default function AdminAddProducts() {
             </Row>
             <Row>
                 <Col sm="8" className="d-flex justify-content-end ">
-                    <button className="btn-save d-inline mt-2" onClick={handelSubmit}>حفظ التعديلات</button>
+                    <button className="btn-save d-inline mt-2" onClick={submit} disabled={busy}>{busy ? <BusyLabel label="جارى الحفظ..." /> : 'حفظ التعديلات'}</button>
                 </Col>
             </Row>
     </>
   )
-                        }
+}

@@ -1,12 +1,16 @@
 import React from 'react'
 import { Row, Col } from 'react-bootstrap';
-import EditCouponHook from '../../Hook/coupon/edit-coupon-hook';
+import EditCouponHook from '../../Hook/coupon/edit-coupon-hook'
+import { BusyLabel } from '../Utility/Skeleton'
+import useBusy from '../../Hook/utility/use-busy'
+;
 import { useParams } from 'react-router-dom';
 
 const AdminEditCoupon = () => {
 
     const { id } = useParams();
     const [coupnName, couponDate, couponValue, onChangeName, onChangeDate, onChangeValue, onSubmit] = EditCouponHook(id)
+    const [submit, busy] = useBusy(onSubmit)
 
     return (
         <div>
@@ -40,7 +44,7 @@ const AdminEditCoupon = () => {
             </Row>
             <Row>
                 <Col sm="8" className="d-flex justify-content-end ">
-                    <button onClick={onSubmit} className="btn-save d-inline mt-2 ">حفظ التعديل</button>
+                    <button onClick={submit} className="btn-save d-inline mt-2" disabled={busy}>{busy ? <BusyLabel label="جارى الحفظ..." /> : 'حفظ التعديل'}</button>
                 </Col>
             </Row>
 

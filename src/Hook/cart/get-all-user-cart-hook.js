@@ -13,46 +13,39 @@ const GetAllUserCartHook = () => {
     const [totalCartPrice, setTotalCartPrice] = useState(0)
     const [totalCartPriceAfterDiscount, setTotalCartPriceAfterDiscount] = useState(0)
     const [cartID, setCartID] = useState('0')
-    useEffect(() => {
-        const get = async () => {
-            setLoading(true)
-            await dispatch(getAllUserCartItems())
-            setLoading(false)
+
+    // read the answer straight from the request: copying it out of the store on
+    // a loading flag can catch the empty cart from before the request, which is
+    // what made the cart page say it was empty on a cold load
+    const get = async () => {
+        setLoading(true)
+        const res = await dispatch(getAllUserCartItems())
+        if (res && res.status === "success") {
+            setItemsNum(res.nuberofCartItems)
+            setCartItems(res.data.cartItems)
+            setTotalCartPrice(res.data.totalCartPrice)
+            setCartID(res.data._id)
+            setCouponName(res.data.coupon ? res.data.coupon : '')
+            setTotalCartPriceAfterDiscount(res.data.totalPriceAfterDiscount ? res.data.totalPriceAfterDiscount : '')
+        } else {
+            setCouponName('')
+            setTotalCartPriceAfterDiscount('')
+            setItemsNum(0)
+            setCartItems([])
+            setTotalCartPrice(0)
+            setCartID('0')
         }
+        setLoading(false)
+        return res
+    }
+
+    useEffect(() => {
         get()
     }, [])
+
     const res = useSelector(state => state.cartReducer.getAllUserCart)
-    useEffect(() => {
-        if (loading === false) {
-            if (res && res.status === "success") {
-                setItemsNum(res.nuberofCartItems)
-                setCartItems(res.data.cartItems)
-                setTotalCartPrice(res.data.totalCartPrice)
-                setCartID(res.data._id)
-                if (res.data.coupon) {
-                    setCouponName(res.data.coupon)
-                } else {
-                    setCouponName('')
-                }
-                if (res.data.totalPriceAfterDiscount) {
-                    setTotalCartPriceAfterDiscount(res.data.totalPriceAfterDiscount)
-                } else {
-                    setTotalCartPriceAfterDiscount('')
-                }
 
-            } else {
-                setCouponName('')
-                setTotalCartPriceAfterDiscount('')
-                setItemsNum(0)
-                setCartItems([])
-                setTotalCartPrice(0)
-                setCartID('0')
-            }
-
-        }
-    }, [loading])
-
-    return [itemsNum, cartItems, totalCartPrice, couponNameRes, totalCartPriceAfterDiscount,cartID]
+    return [itemsNum, cartItems, totalCartPrice, couponNameRes, totalCartPriceAfterDiscount, cartID, loading, get, res]
 }
 
 export default GetAllUserCartHook

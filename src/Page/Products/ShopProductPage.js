@@ -9,7 +9,7 @@ import Pagination from '../../Components/Utility/Pagination'
 import ViewSearchProductsHook from '../../Hook/products/view-search-products-hook'
 export default function ShopProductPage() {
 
-  const [items,pagination,onPress,getProduct,results]=ViewSearchProductsHook()
+  const [items,pagination,onPress,getProduct,results,loading]=ViewSearchProductsHook()
   const [showFilters, setShowFilters] = useState(false)
   
   let pageCount
@@ -32,7 +32,7 @@ export default function ShopProductPage() {
             </button>
             <Row className='d-flex flex-row'>
                 <Col xs="12" md="3" lg="2" className={'d-flex filter-col' + (showFilters ? '' : ' d-none d-md-flex')}><SideFilter/></Col>
-                <Col xs="12" md="9" lg="10" className='d-flex '><CardProductContainer products={items}  title="" btntitle=""/></Col>
+                <Col xs="12" md="9" lg="10" className='d-flex '><CardProductContainer products={items} loading={loading} title="" btntitle=""/></Col>
             </Row>
             <Pagination pageCount={pageCount} onPress={onPress}/>
         </Container>

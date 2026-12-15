@@ -87,7 +87,7 @@ body {
   font-family: 'Almarai', system-ui, -apple-system, 'Segoe UI', sans-serif;
   background-color: var(--app-bg);
   color: var(--text);
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition: background-color var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out);
 }
 
 /* Latin copy reads better in a Latin face than in an Arabic one. */
@@ -202,7 +202,7 @@ a:hover {
 }
 
 .logo {
-  transition: transform 0.2s ease;
+  transition: transform var(--dur-2) var(--ease-out);
 }
 
 .nav-controls {
@@ -224,7 +224,7 @@ a:hover {
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.18s ease;
+  transition: all var(--dur-2) var(--ease-out);
 }
 
 .nav-icon-btn:hover {
@@ -256,7 +256,7 @@ a:hover {
   font-size: 14px;
   max-width: 460px;
   text-align: start;
-  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  transition: border-color var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out), background var(--dur-2) var(--ease-out);
 }
 
 .nav-search:focus {
@@ -288,7 +288,7 @@ a:hover {
   font-weight: 700;
   border: 1px solid transparent;
   position: relative;
-  transition: all 0.18s ease;
+  transition: all var(--dur-2) var(--ease-out);
 }
 
 .nav-action:hover {
@@ -448,7 +448,7 @@ html[data-theme='dark'] .slider-text {
   border-radius: 50%;
   opacity: 0.35;
   margin: 0 auto;
-  transition: transform 0.25s ease, opacity 0.25s ease;
+  transition: transform var(--dur-2) var(--ease-out), opacity var(--dur-2) var(--ease-out);
 }
 
 .allCard:hover .categoty-card {
@@ -463,7 +463,7 @@ html[data-theme='dark'] .slider-text {
   top: 14%;
   left: 50%;
   transform: translateX(-50%);
-  transition: transform 0.25s ease;
+  transition: transform var(--dur-2) var(--ease-out);
 }
 
 .allCard:hover .categoty-card-img {
@@ -486,7 +486,7 @@ html[data-theme='dark'] .slider-text {
   border-radius: var(--radius) !important;
   box-shadow: var(--shadow-sm);
   overflow: hidden;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease;
+  transition: transform var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out), background-color var(--dur-2) var(--ease-out);
 }
 
 .card:hover {
@@ -502,7 +502,7 @@ html[data-theme='dark'] .slider-text {
   object-fit: contain;
   padding: 10px;
   background: var(--surface-2);
-  transition: transform 0.35s ease;
+  transition: transform var(--dur-3) var(--ease-out);
 }
 
 .brand-card-img {
@@ -569,7 +569,7 @@ html[data-theme='dark'] .brand-card-img {
   font-size: 13px;
   font-weight: 700;
   background: transparent;
-  transition: all 0.18s ease;
+  transition: all var(--dur-2) var(--ease-out);
 }
 
 .shopping-now:hover {
@@ -649,7 +649,7 @@ html[data-theme='dark'] .brand-card-img {
   letter-spacing: 0;
   line-height: 18px;
   cursor: pointer;
-  transition: color 0.18s ease;
+  transition: color var(--dur-2) var(--ease-out);
 }
 
 .footer-shroot:hover {
@@ -683,7 +683,7 @@ html[data-theme='dark'] .brand-card-img {
 .app-footer-social img {
   opacity: 0.75;
   cursor: pointer;
-  transition: opacity 0.18s ease, transform 0.18s ease;
+  transition: opacity var(--dur-3) var(--ease-out), transform var(--dur-3) var(--ease-out);
 }
 
 .app-footer-social img:hover {
@@ -804,7 +804,7 @@ html[data-theme='dark'] .brand-card-img {
   height: 30px;
   width: 30px;
   border-radius: 50%;
-  transition: transform 0.15s ease;
+  transition: transform var(--dur-1) var(--ease-out);
 }
 
 .color:hover {
@@ -844,7 +844,7 @@ html[data-theme='dark'] .brand-card-img {
   color: #ffffff;
   font-size: 14px;
   font-weight: 700;
-  transition: filter 0.18s ease, transform 0.18s ease;
+  transition: filter var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out);
 }
 
 .product-cart-add:hover {
@@ -867,7 +867,7 @@ html[data-theme='dark'] .brand-card-img {
   min-width: 38px;
   text-align: center;
   font-weight: 700;
-  transition: all 0.15s ease;
+  transition: all var(--dur-1) var(--ease-out);
 }
 
 .page-link:hover {
@@ -909,7 +909,7 @@ html[data-theme='dark'] .brand-card-img {
   font-weight: 700;
   line-height: 1.4;
   cursor: pointer;
-  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+  transition: background-color var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out), border-color var(--dur-1) var(--ease-out);
 }
 
 .subcategory-chips .chip:hover:not(:disabled) {
@@ -948,7 +948,7 @@ html[data-theme='dark'] .brand-card-img {
   margin-inline-end: 6px;
   border-radius: 9px;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: all var(--dur-1) var(--ease-out);
 }
 
 .cat-text-header:hover {
@@ -968,7 +968,7 @@ html[data-theme='dark'] .brand-card-img {
   background-color: var(--surface);
   color: var(--text);
   padding: 0 14px;
-  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  transition: border-color var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out);
 }
 
 .user-input:focus {
@@ -995,7 +995,7 @@ html[data-theme='dark'] .brand-card-img {
   color: #ffffff;
   background: linear-gradient(120deg, var(--brand) 0%, #7b5cff 100%);
   font-weight: 700;
-  transition: filter 0.18s ease, transform 0.18s ease;
+  transition: filter var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out);
 }
 
 .btn-login:hover:not(:disabled) {
@@ -1062,7 +1062,7 @@ html[dir='rtl'] .copon-input {
   color: #ffffff !important;
   font-size: 13px;
   font-weight: 700;
-  transition: filter 0.18s ease;
+  transition: filter var(--dur-2) var(--ease-out);
 }
 
 html[dir='rtl'] .copon-btn {
@@ -1108,7 +1108,7 @@ html[dir='rtl'] .copon-btn {
   border-radius: 10px;
   cursor: pointer;
   padding: 10px 8px;
-  transition: all 0.15s ease;
+  transition: all var(--dur-1) var(--ease-out);
 }
 
 .admin-side-text:hover {
@@ -1133,7 +1133,7 @@ html[dir='rtl'] .copon-btn {
   line-height: 30px;
   text-align: start;
   cursor: pointer;
-  transition: color 0.15s ease;
+  transition: color var(--dur-1) var(--ease-out);
 }
 
 .item-delete-edit:hover {
@@ -1158,7 +1158,7 @@ html[dir='rtl'] .copon-btn {
   background-color: var(--surface-2);
   color: var(--text);
   padding: 8px 12px;
-  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  transition: border-color var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out);
 }
 
 .input-form {
@@ -1192,7 +1192,7 @@ html[dir='rtl'] .copon-btn {
   border-radius: 11px;
   background: linear-gradient(120deg, var(--brand) 0%, #7b5cff 100%);
   font-weight: 700;
-  transition: filter 0.18s ease;
+  transition: filter var(--dur-2) var(--ease-out);
 }
 
 .btn-save:hover,
@@ -1276,7 +1276,7 @@ html[dir='rtl'] .copon-btn {
   border-radius: 12px;
   background: linear-gradient(120deg, var(--brand) 0%, #7b5cff 100%);
   font-weight: 700;
-  transition: filter 0.18s ease;
+  transition: filter var(--dur-2) var(--ease-out);
 }
 
 .btn-add-address:hover {
@@ -1356,7 +1356,7 @@ html[data-theme='dark'] [style*='979797'] {
 .reveal {
   opacity: 0;
   transform: translate3d(0, 12px, 0);
-  transition: opacity 240ms ease-out, transform 240ms ease-out;
+  transition: opacity var(--dur-3) var(--ease-out), transform var(--dur-3) var(--ease-out);
 }
 
 .reveal.is-visible {
@@ -1377,7 +1377,7 @@ html[data-theme='dark'] [style*='979797'] {
 }
 
 .nav-cart-badge {
-  animation: badge-pop 240ms ease-out both;
+  animation: badge-pop var(--dur-2) var(--ease-out) both;
 }
 
 /* press feedback: a small, quick give on anything you can click */
@@ -1419,7 +1419,7 @@ html[data-theme='dark'] [style*='979797'] {
 
 /* the hero eases instead of jumping between slides */
 .carousel-item {
-  transition: transform 320ms ease-out;
+  transition: transform var(--dur-3) var(--ease-out);
 }
 
 /* toasts slide in, quickly */
@@ -1843,4 +1843,146 @@ html[data-theme='dark'] .cat-text-header:hover {
   color: var(--brand);
   cursor: pointer;
   text-decoration: underline;
+}
+
+/* ---------------- motion: one set of timings ---------------- */
+
+/* Every transition and entrance in the app reads its duration and easing from
+   these five values, so nothing runs on its own clock. Three speeds only:
+   a press, a surface change, and a move that covers distance. */
+:root {
+  --dur-1: 140ms;
+  --dur-2: 220ms;
+  --dur-3: 320ms;
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 1ms;
+    --dur-2: 1ms;
+    --dur-3: 1ms;
+  }
+
+  /* nothing that moves or shimmers, but keep the states visible */
+  .sk::after {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------------- loading placeholders ---------------- */
+
+.sk {
+  background: var(--surface-2);
+  border-radius: 8px;
+  display: block;
+  overflow: hidden;
+  position: relative;
+}
+
+.sk::after {
+  animation: sk-shimmer 1400ms var(--ease-in-out) infinite;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--border) 70%, transparent) 50%,
+    transparent 100%
+  );
+  content: '';
+  inset: 0;
+  position: absolute;
+  transform: translateX(-100%);
+}
+
+@keyframes sk-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.sk-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  width: 100%;
+}
+
+.sk-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px 18px;
+}
+
+.sk-img {
+  height: 200px;
+  width: 100%;
+}
+
+.sk-img-tall {
+  height: 360px;
+}
+
+.sk-thumb {
+  border-radius: 10px;
+  height: 64px;
+  width: 64px;
+}
+
+.sk-line {
+  height: 12px;
+}
+
+.sk-block {
+  height: 120px;
+  width: 100%;
+}
+
+.sk-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.sk-row {
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: flex;
+  gap: 16px;
+  padding: 14px 16px;
+  width: 100%;
+}
+
+.sk-row-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sk-field-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.sk-field {
+  height: 44px;
+  width: 100%;
 }

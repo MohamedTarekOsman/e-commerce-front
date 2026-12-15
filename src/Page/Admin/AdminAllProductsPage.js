@@ -7,7 +7,7 @@ import ViewProductAdminHook from '../../Hook/admin/view-product-admin-hook'
 
 export default function AdminAllProductsPage  () {
 
-  const [items,onPress]=ViewProductAdminHook()
+  const [items,onPress,loading]=ViewProductAdminHook()
   let pageCount
   if(items.paginationResult)    pageCount=items.paginationResult.numberOfPages
   else   pageCount=0
@@ -19,7 +19,7 @@ export default function AdminAllProductsPage  () {
                 <AdminSideBar/>
             </Col>
             <Col xs="12" md="9" lg="10">
-                <AdminAllProductes products={items}/>
+                <AdminAllProductes products={items} loading={loading}/>
                 <Pagination pageCount={pageCount} onPress={onPress}/>
             </Col>
         </Row>

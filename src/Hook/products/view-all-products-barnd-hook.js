@@ -1,21 +1,24 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from "react-redux";
 import { getAllProductsByBrand } from './../../Redux/actions/productsAction';
 const ViewAllProductsBarndHook = (brandID) => {
     let limit = 8;
     const dispatch = useDispatch();
+    const [loading, setLoading] = useState(true);
 
-    const getProduct = async () => {
-        await dispatch(getAllProductsByBrand('', limit, brandID))
+    const getProduct = async (page) => {
+        setLoading(true)
+        await dispatch(getAllProductsByBrand(page || '', limit, brandID))
+        setLoading(false)
     }
     useEffect(() => {
-        getProduct()
-    }, [])
+        getProduct('')
+    }, [brandID])
 
     //when click pagination
     const onPress = async (page) => {
-        await dispatch(getAllProductsByBrand(page, limit, brandID))
+        await getProduct(page)
     }
 
     const allBrand = useSelector((state) => state.allproducts.allProductBrand)
@@ -35,7 +38,7 @@ const ViewAllProductsBarndHook = (brandID) => {
     } catch (e) { }
 
 
-    return [items, pagination, onPress]
+    return [items, pagination, onPress, loading]
 }
 
 export default ViewAllProductsBarndHook

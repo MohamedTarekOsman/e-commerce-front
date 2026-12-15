@@ -7,6 +7,7 @@ import SubCategoryChips from '../../Components/Category/SubCategoryChips';
 import { useParams } from 'react-router-dom';
 import ViewAllProductsCategoryHook from './../../Hook/products/view-all-products-category-hook';
 import useSubCategoriesOfCategory from '../../Hook/subcategory/subcategories-of-category-hook';
+import { ProductGridSkeleton } from '../../Components/Utility/Skeleton';
 
 const ProductsByCategory = () => {
 
@@ -41,13 +42,7 @@ const ProductsByCategory = () => {
 
                     <Col sm="12" >
                         {loading ? (
-                            <Row className="my-2">
-                                {[0, 1, 2, 3].map((index) => (
-                                    <div key={index} className="col-6 col-md-4 col-lg-3 d-flex my-2">
-                                        <div className="skeleton skeleton-card" />
-                                    </div>
-                                ))}
-                            </Row>
+                            <ProductGridSkeleton count={4} />
                         ) : (
                             <>
                                 <CardProductContainer products={items} title="" btntitle="" />

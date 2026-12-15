@@ -2,9 +2,13 @@ import React from 'react'
 import { Row,Col } from 'react-bootstrap'
 import { useParams } from 'react-router-dom'
 import EditAddressHook from '../../Hook/user/edit-address-hook'
+import { BusyLabel } from '../Utility/Skeleton'
+import useBusy from '../../Hook/utility/use-busy'
+
 export default function UserEditAddress() {
     const { id } = useParams()
     const [handelEdit, alias, detalis, phone, onChangeAlias, onChangeDetalis, onChangePhone] = EditAddressHook(id)
+    const [submit, busy] = useBusy(handelEdit)
     return (
         <div>
             <Row className="justify-content-start ">
@@ -36,7 +40,7 @@ export default function UserEditAddress() {
             </Row>
             <Row>
                 <Col sm="8" className="d-flex justify-content-end ">
-                    <button onClick={handelEdit} className="btn-save d-inline mt-2 ">حفظ تعديل العنوان</button>
+                    <button onClick={submit} className="btn-save d-inline mt-2" disabled={busy}>{busy ? <BusyLabel label="جارى الحفظ..." /> : 'حفظ تعديل العنوان'}</button>
                 </Col>
             </Row>
         </div>

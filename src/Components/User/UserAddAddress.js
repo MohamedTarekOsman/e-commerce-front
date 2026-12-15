@@ -1,9 +1,13 @@
 import React from 'react'
 import { Row,Col } from 'react-bootstrap'
 import AddAddressHook from '../../Hook/user/add-address-hook'
+import { BusyLabel } from '../Utility/Skeleton'
+import useBusy from '../../Hook/utility/use-busy'
+
 
 export default function UserAddAddress() {
     const [alias, detalis, phone, onChangeAlias, onChangeDetalis, onChangePhone, onSubmit] = AddAddressHook()
+    const [submit, busy] = useBusy(onSubmit)
     return (
         <div>
             <Row className="justify-content-start ">
@@ -35,7 +39,7 @@ export default function UserAddAddress() {
             </Row>
             <Row>
                 <Col sm="8" className="d-flex justify-content-end ">
-                    <button onClick={onSubmit} className="btn-save d-inline mt-2 ">اضافة عنوان</button>
+                    <button onClick={submit} className="btn-save d-inline mt-2" disabled={busy}>{busy ? <BusyLabel label="جارى الحفظ..." /> : 'اضافة عنوان'}</button>
                 </Col>
             </Row>
         </div>
