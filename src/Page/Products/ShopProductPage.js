@@ -31,8 +31,8 @@ export default function ShopProductPage() {
                 {showFilters ? 'إخفاء الفلاتر' : 'الفلاتر'}
             </button>
             <Row className='d-flex flex-row'>
-                <Col xs="12" md="2" className={'d-flex filter-col' + (showFilters ? '' : ' d-none d-md-flex')}><SideFilter/></Col>
-                <Col xs="12" md="10" className='d-flex '><CardProductContainer products={items}  title="" btntitle=""/></Col>
+                <Col xs="12" md="3" lg="2" className={'d-flex filter-col' + (showFilters ? '' : ' d-none d-md-flex')}><SideFilter/></Col>
+                <Col xs="12" md="9" lg="10" className='d-flex '><CardProductContainer products={items}  title="" btntitle=""/></Col>
             </Row>
             <Pagination pageCount={pageCount} onPress={onPress}/>
         </Container>
