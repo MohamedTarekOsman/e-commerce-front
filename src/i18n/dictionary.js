@@ -173,6 +173,7 @@ export const AR_TO_EN = {
   "تم فتح صفحة الدفع فى نافذة جديدة": "The payment page opened in a new window",
   "المتصفح منع فتح صفحة الدفع، اضغط على الرابط بالاسفل": "The browser blocked the payment page; press the link below",
   "جارى التحويل...": "Starting the payment...",
+  "جارى الحفظ...": "Saving...",
   "بنأكد عملية الدفع...": "Confirming your payment...",
   "لسه ما وصلناش تأكيد الدفع. لو المبلغ اتخصم، الطلب هيتسجل خلال لحظات وحدّث الصفحة.": "We have not received the payment confirmation yet. If you were charged, the order records in a moment; refresh the page.",
   "جارى تحميل الطلبات...": "Loading your orders...",
