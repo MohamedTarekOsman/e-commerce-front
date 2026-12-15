@@ -2,7 +2,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useEffect } from 'react'
 import { Row, Col } from 'react-bootstrap'
-import { ToastContainer } from 'react-toastify';
 import  DeleteCartHook  from '../../Hook/cart/delete-cart-hook';
 import  ApplayCouponHook  from '../../Hook/cart/applay-coupon-hook';
 export default function CartCheckOut({ totalCartPrice, totalCartPriceAfterDiscount, couponNameRes,cartItems }) {
@@ -42,7 +41,6 @@ export default function CartCheckOut({ totalCartPrice, totalCartPriceAfterDiscou
 
                 <button onClick={handelDeleteCart} className="product-cart-add w-100 px-2 my-1"> مسح العربة</button>
             </Col>
-            <ToastContainer />
         </Row>
     )
 }
