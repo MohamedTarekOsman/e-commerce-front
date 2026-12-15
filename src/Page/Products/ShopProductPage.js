@@ -1,5 +1,5 @@
 /* eslint-disable no-unused-vars */
-import React from 'react'
+import React, { useState } from 'react'
 import CategoryHeader from '../../Components/Category/CategoryHeader'
 import SearchCountResult from '../../Components/Utility/SearchCountResult'
 import { Col, Container, Row } from 'react-bootstrap'
@@ -10,6 +10,7 @@ import ViewSearchProductsHook from '../../Hook/products/view-search-products-hoo
 export default function ShopProductPage() {
 
   const [items,pagination,onPress,getProduct,results]=ViewSearchProductsHook()
+  const [showFilters, setShowFilters] = useState(false)
   
   let pageCount
   if(pagination)pageCount=pagination
@@ -20,9 +21,18 @@ export default function ShopProductPage() {
         <CategoryHeader/>
         <Container>
             <SearchCountResult onClick={getProduct} title={`هناك ${results}  نتيجة بحث`}/>
+            {/* On phones the filter sits above the grid and stays folded until it is asked for. */}
+            <button
+                type="button"
+                className="filter-toggle d-md-none"
+                onClick={() => setShowFilters(!showFilters)}
+                aria-expanded={showFilters}
+            >
+                {showFilters ? 'إخفاء الفلاتر' : 'الفلاتر'}
+            </button>
             <Row className='d-flex flex-row'>
-                <Col xs="2" sm="2" md="2"  className='d-flex'><SideFilter/></Col>
-                <Col xs="10" sm="10" md="10" className='d-flex '><CardProductContainer products={items}  title="" btntitle=""/></Col>
+                <Col xs="12" md="2" className={'d-flex filter-col' + (showFilters ? '' : ' d-none d-md-flex')}><SideFilter/></Col>
+                <Col xs="12" md="10" className='d-flex '><CardProductContainer products={items}  title="" btntitle=""/></Col>
             </Row>
             <Pagination pageCount={pageCount} onPress={onPress}/>
         </Container>
