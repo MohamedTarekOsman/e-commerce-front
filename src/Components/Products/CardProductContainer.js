@@ -3,11 +3,14 @@ import { Container, Row } from 'react-bootstrap'
 import ProductCard from "./ProductCard"
 import SubTitle from '../Utility/SubTitle'
 import CardContainerHook from '../../Hook/products/card-container-hook'
-export default function CardProductContainer({productsLike,btntitle,title,products}) {
+import { ProductGridSkeleton } from '../Utility/Skeleton'
+export default function CardProductContainer({productsLike,btntitle,title,products,loading}) {
   const [favProd] = CardContainerHook()
   return (
     <Container>
         <SubTitle title={title} btntitle={btntitle} pathText={"/products"}/>
+        {
+          loading ? <ProductGridSkeleton count={4} /> : (
         <Row className="my-2 d-flex justify-content-between">
           {
             productsLike?(
@@ -21,6 +24,8 @@ export default function CardProductContainer({productsLike,btntitle,title,produc
             )
           }
         </Row>
+          )
+        }
     </Container>
   )
 }
