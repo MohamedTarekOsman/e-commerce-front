@@ -1,5 +1,5 @@
 import React from 'react'
-import { Container, Row, Spinner } from 'react-bootstrap'
+import { Container, Row } from 'react-bootstrap'
 import CategoryCard from './CategoryCard'
 
 
@@ -20,7 +20,13 @@ export default function CategoryContainer({data,loading}) {
               data?(
                 data.map((item,index)=>(<CategoryCard id={item._id} key={index} title={item.name} img={item.image} background={colors[Math.floor(Math.random()*5)]}/>))
               ):<h4 className='m-auto' >لا توجد تصنيفات</h4>
-            ):<Spinner animation='border' variant='primary' className='m-auto'/>
+            ):(
+              [0, 1, 2, 3, 4, 5].map((index) => (
+                <div key={index} className="col-6 col-md-4 col-lg-2 my-4 d-flex justify-content-center">
+                  <div className="skeleton skeleton-circle" />
+                </div>
+              ))
+            )
           }
         </Row>
     </Container>
