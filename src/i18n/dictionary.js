@@ -40,6 +40,7 @@ export const AR_TO_EN = {
   "لا توجد منتجات في هذا التصنيف حالياً.": "No products in this category yet.",
   "لا توجد منتجات لهذه الماركة حالياً.": "No products for this brand yet.",
   "تصفح كل المنتجات": "Browse all products",
+  "إعادة المحاولة": "Try again",
   "جاري تحميل المنتج...": "Loading the product...",
   "هذا المنتج غير موجود": "This product does not exist",
   "تعذر تحميل المنتج. حاول مرة أخرى.": "Could not load the product. Try again.",

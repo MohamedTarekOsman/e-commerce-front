@@ -41,10 +41,12 @@ export const getAllProducts=(limit,page,word)=>async (dispatch)=>{
     }
 }
 
-//get all products by category
-export const getAllProductsByCategory = (page, limit, categoryID) => async (dispatch) => {
+//get all products by category, optionally narrowed to one of its subcategories
+//(the API field is spelled subCategory, and it is a list on each product)
+export const getAllProductsByCategory = (page, limit, categoryID, subCategoryID) => async (dispatch) => {
     try {
-        const response = await useGetDatataToken(`/api/v1/products?limit=${limit}&category=${categoryID}&page=${page}`);
+        const subCategoryQuery = subCategoryID ? `&subCategory=${subCategoryID}` : '';
+        const response = await useGetDatataToken(`/api/v1/products?limit=${limit}&category=${categoryID}&page=${page}${subCategoryQuery}`);
         dispatch({
             type: GET_ALL_PRODUCTS_CATEGORY,
             payload: response,
