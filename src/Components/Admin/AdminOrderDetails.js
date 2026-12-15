@@ -25,7 +25,7 @@ export default function AdminOrderDetails() {
                 <Col xs="12" className="d-flex">
                     <div
                         style={{
-                            color: "#555550",
+                            color: "var(--text-2)",
                             fontFamily: "Almarai",
                             fontSize: "16px",
                         }}>
@@ -34,7 +34,7 @@ export default function AdminOrderDetails() {
 
                     <div
                         style={{
-                            color: "#979797",
+                            color: "var(--text-muted)",
                             fontFamily: "Almarai",
                             fontSize: "16px",
                         }}
@@ -46,7 +46,7 @@ export default function AdminOrderDetails() {
                 <Col xs="12" className="d-flex">
                     <div
                         style={{
-                            color: "#555550",
+                            color: "var(--text-2)",
                             fontFamily: "Almarai",
                             fontSize: "16px",
                         }}>
@@ -55,7 +55,7 @@ export default function AdminOrderDetails() {
 
                     <div
                         style={{
-                            color: "#979797",
+                            color: "var(--text-muted)",
                             fontFamily: "Almarai",
                             fontSize: "16px",
                         }}
@@ -66,7 +66,7 @@ export default function AdminOrderDetails() {
                 <Col xs="12" className="d-flex">
                     <div
                         style={{
-                            color: "#555550",
+                            color: "var(--text-2)",
                             fontFamily: "Almarai",
                             fontSize: "16px",
                         }}>
@@ -75,7 +75,7 @@ export default function AdminOrderDetails() {
 
                     <div
                         style={{
-                            color: "#979797",
+                            color: "var(--text-muted)",
                             fontFamily: "Almarai",
                             fontSize: "16px",
                         }}

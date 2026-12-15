@@ -66,7 +66,7 @@ const AdminCoupnCard = ({ coupon }) => {
                 <Col xs="12">
                     <div
                         style={{
-                            color: "#555550",
+                            color: "var(--text-2)",
                             fontFamily: "Almarai",
                             fontSize: "16px",
                         }}>
@@ -79,7 +79,7 @@ const AdminCoupnCard = ({ coupon }) => {
                 <Col xs="12" className="d-flex">
                     <div
                         style={{
-                            color: "#555550",
+                            color: "var(--text-2)",
                             fontFamily: "Almarai",
                             fontSize: "16px",
                         }}>
@@ -88,7 +88,7 @@ const AdminCoupnCard = ({ coupon }) => {
 
                     <div
                         style={{
-                            color: "#979797",
+                            color: "var(--text-muted)",
                             fontFamily: "Almarai",
                             fontSize: "16px",
                         }}
