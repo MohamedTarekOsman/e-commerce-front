@@ -1,17 +1,17 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-/* eslint-disable no-sparse-arrays */
 import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux';
 import { resetPassword } from '../../Redux/actions/authAction';
 import notify from '../useNotifaction';
 import { useNavigate } from 'react-router-dom';
+import { resetPasswordError } from './authError';
 
 const ResetPasswordHook = () => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const [password, setPassword] = useState('')
     const [confirmPassword, setComfirmPassword] = useState('')
-    const [loading, setLoading] = useState(true)
+    const [loading, setLoading] = useState(false)
 
 
     const OnChangePassword = (e) => {
@@ -21,12 +21,17 @@ const ResetPasswordHook = () => {
         setComfirmPassword(e.target.value)
     }
     const onSubmit = async () => {
+        if (loading) return
         if (password === "") {
             notify("من فضلك ادخل كلمة السر", "warning")
             return
         }
+        if (password.length < 8) {
+            notify("كلمة السر لازم تكون 8 حروف على الأقل", "warning")
+            return
+        }
         if (password !== confirmPassword) {
-            notify("كلمة السر غير متطابقه مع تاكيد كلمع السر", "warning");
+            notify("كلمة السر غير متطابقه مع تاكيد كلمة السر", "warning");
             return
         }
 
@@ -38,24 +43,21 @@ const ResetPasswordHook = () => {
         setLoading(false)
     }
 
-    const res = useSelector(state => state.authReducer.verifyPassword)
+    const res = useSelector(state => state.authReducer.resetPassword)
 
     useEffect(() => {
-        if (loading === false) {
-            if (res) {
-                if (res.status === "success") {
-                    notify("تم تغير كلمة السر بنجاح", "success")
-                    setTimeout(() => {
-                        navigate("/login")
-                    }, 1500);
-                }else{
-                    notify("من فضلك اطلب كود جديد", "error")
-                }
-            }
+        if (loading || !res || Array.isArray(res)) return
+        if (res.status === "success") {
+            notify("تم تغير كلمة السر بنجاح", "success")
+            setTimeout(() => {
+                navigate("/login")
+            }, 1500);
+        } else {
+            notify(resetPasswordError(res), "error")
         }
     }, [loading])
 
-    return [password, confirmPassword, , OnChangePassword, OnChangeConfirmPassword, onSubmit]
+    return [password, confirmPassword, loading, OnChangePassword, OnChangeConfirmPassword, onSubmit]
 
 }
 
