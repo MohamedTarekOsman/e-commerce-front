@@ -274,6 +274,8 @@ a:hover {
 .nav-action {
   display: inline-flex;
   align-items: center;
+  flex: 0 0 auto;
+  white-space: nowrap;
   gap: 7px;
   padding: 8px 12px;
   border-radius: 11px;
