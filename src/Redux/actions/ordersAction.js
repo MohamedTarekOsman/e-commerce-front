@@ -10,12 +10,16 @@ export const getAllOrders = (page, limit) => async (dispatch) => {
             type: GET_ALL_ORDER,
             payload: response,
         })
+        // hand the answer back to the caller as well: the orders page reads the
+        // list from here, so it never shows a stale empty state
+        return response
 
     } catch (e) {
         dispatch({
             type: GET_ALL_ORDER,
             payload: e.response,
         })
+        return e.response
     }
 }
 
