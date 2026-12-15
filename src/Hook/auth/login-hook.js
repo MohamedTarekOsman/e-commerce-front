@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from "react-redux"
 import { useNavigate } from "react-router-dom"
 import { loginUser } from "../../Redux/actions/authAction"
 import notify from "../useNotifaction"
+import { loginError } from "./authError"
 
 
 
@@ -11,7 +12,7 @@ const LoginHook=()=>{
     const navigate=useNavigate()
     const [email,setEmail]=useState('')
     const [password,setPassword]=useState('')
-    const [loading,setLoading]=useState(true)
+    const [loading,setLoading]=useState(false)
     const [isPress,setIsPress]=useState(false)
 
     const onChangeEmail=(e)=>{
@@ -24,39 +25,37 @@ const LoginHook=()=>{
 
 
     const res =useSelector(state=>state.authReducer.loginUser)
+
     const onSubmit=async()=>{
+        if(loading) return
+        if(email.trim()===''||password===''){
+            notify("اكتب الايميل وكلمة السر","warning")
+            return
+        }
         setIsPress(true)
         setLoading(true)
-        dispatch(loginUser({
-            email,
-            password
-        }))
+        await dispatch(loginUser({email:email.trim(),password}))
         setLoading(false)
-        setIsPress(false)
     }
 
     useEffect(()=>{
-        if(loading===false){
-            if(res){
-                if(res.token){
-                    localStorage.setItem('token',res.token)
-                    localStorage.setItem('user',JSON.stringify(res.data))
-                    notify("تم تسجيل الدخول بنجاح","success")
-                    setTimeout(()=>{
-                        window.location.href='/'
-                    },1000)
-                    
-                }else if(res.status=== 401){
-                    notify("الايميل او كلمة السر خطأ","error")
-                    localStorage.removeItem('token')
-                    localStorage.removeItem('user')
-                }else{
-                    localStorage.removeItem('token')
-                    localStorage.removeItem('user')
-                }
-            }
+        // wait for a real answer to the request that was just sent
+        if(!isPress||loading||!res||Array.isArray(res)) return
+        if(res.token){
+            localStorage.setItem('token',res.token)
+            localStorage.setItem('user',JSON.stringify(res.data))
+            notify("تم تسجيل الدخول بنجاح","success")
+            setTimeout(()=>{
+                window.location.href='/'
+            },1000)
+        }else{
+            notify(loginError(res),"error")
+            localStorage.removeItem('token')
+            localStorage.removeItem('user')
         }
-    },[loading, navigate, res])
+        setIsPress(false)
+    },[loading, isPress, res, navigate])
+
     return [email,password,loading,isPress,onChangeEmail,onChangePassword,onSubmit]
 }
 
