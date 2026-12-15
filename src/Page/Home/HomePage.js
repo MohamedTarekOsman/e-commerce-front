@@ -8,14 +8,14 @@ import ViewHomeProductsHook from '../../Hook/products/view-home-products-hook'
 
 export default function 
 HomePage() {
-    const [items]=ViewHomeProductsHook();
+    const [items,loading]=ViewHomeProductsHook();
   return (
     <div className='font' style={{minHeight:"670px"}}>
         <Slider/>
         <HomeCategory/>
-        <CardProductContainer products={items} title={"الاكثر مبيعا"} btntitle={"المزيد"}/>
+        <CardProductContainer products={items} loading={loading} title={"الاكثر مبيعا"} btntitle={"المزيد"}/>
         <DiscountSection/>
-        <CardProductContainer products={items} title={"احدث المنتجات"} btntitle={"المزيد"}/>
+        <CardProductContainer products={items} loading={loading} title={"احدث المنتجات"} btntitle={"المزيد"}/>
         <BrandFeatured title={" الماركات"} btntitle={"المزيد"}/>
     </div>
   )
