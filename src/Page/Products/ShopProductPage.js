@@ -20,7 +20,7 @@ export default function ShopProductPage() {
     <div style={{minHeight:"100vh"}}>
         <CategoryHeader/>
         <Container>
-            <SearchCountResult onClick={getProduct} title={`هناك ${results}  نتيجة بحث`}/>
+            <SearchCountResult onClick={getProduct} title={loading ? 'جارى البحث...' : `هناك ${results}  نتيجة بحث`}/>
             {/* On phones the filter sits above the grid and stays folded until it is asked for. */}
             <button
                 type="button"
