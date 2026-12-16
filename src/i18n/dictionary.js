@@ -174,6 +174,7 @@ export const AR_TO_EN = {
   "المتصفح منع فتح صفحة الدفع، اضغط على الرابط بالاسفل": "The browser blocked the payment page; press the link below",
   "جارى التحويل...": "Starting the payment...",
   "جارى الحفظ...": "Saving...",
+  "جارى البحث...": "Searching...",
   "جارى تحميل التصنيفات...": "Loading categories...",
   "جارى تحميل الماركات...": "Loading brands...",
   "جارى تحميل العنوانين...": "Loading your addresses...",
